@@ -4,655 +4,623 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d1b">
-<meta name="description" content="ABDO WEB STUDIO - تصميم وتطوير مواقع إلكترونية احترافية">
-<title>ABDO WEB STUDIO | تصميم مواقع احترافية</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="ABDO WEB STUDIO - Web design, development and digital experiences.">
+<title>ABDO WEB STUDIO | Digital Experiences</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root{
+ --blue:#2563eb;
+ --blue2:#0ea5e9;
+ --dark:#101828;
+ --muted:#667085;
+ --bg:#ffffff;
+ --soft:#f5f8ff;
+ --border:#e7ecf4;
+ --shadow:0 15px 45px rgba(16,24,40,.07);
 }
-
-:root {
-  --bg: #080d1b;
-  --card: #111a2d;
-  --blue: #168cff;
-  --cyan: #00d9ff;
-  --white: #ffffff;
-  --muted: #a6b3c8;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ font-family:'Cairo',sans-serif;
+ color:var(--dark);
+ background:var(--bg);
+ line-height:1.8;
+ overflow-x:hidden;
 }
-
-html {
-  scroll-behavior: smooth;
+body.en{font-family:'Inter',sans-serif}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.container{width:min(1160px,91%);margin:auto}
+.topbar{
+ position:sticky;top:0;z-index:1000;
+ background:rgba(255,255,255,.93);
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid var(--border);
 }
-
-body {
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--white);
-  line-height: 1.8;
+.nav{
+ min-height:78px;display:flex;align-items:center;
+ justify-content:space-between;gap:20px;
 }
-
-a {
-  text-decoration: none;
-  color: inherit;
+.logo{font-size:22px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--blue)}
+.navlinks{display:flex;align-items:center;gap:25px}
+.navlinks a{font-size:14px;font-weight:700;color:#475467;transition:.2s}
+.navlinks a:hover{color:var(--blue)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.lang,.menu-btn{
+ border:1px solid var(--border);background:white;
+ border-radius:10px;padding:9px 13px;font-weight:800;color:var(--dark)
 }
-
-.container {
-  width: 90%;
-  max-width: 1150px;
-  margin: auto;
+.menu-btn{display:none}
+.primary{
+ display:inline-flex;align-items:center;justify-content:center;
+ background:var(--blue);color:white;border:0;
+ border-radius:11px;padding:12px 22px;font-weight:800;
+ transition:.25s;box-shadow:0 8px 20px #2563eb25
 }
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(8,13,27,.96);
-  border-bottom: 1px solid #1d2b45;
-  backdrop-filter: blur(12px);
+.primary:hover{background:#174bc2;transform:translateY(-3px)}
+.secondary{
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:11px 20px;border:1px solid var(--border);
+ border-radius:11px;background:white;font-weight:800;
+ transition:.2s
 }
-
-nav {
-  min-height: 75px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
+.secondary:hover{border-color:var(--blue);color:var(--blue)}
+.hero{
+ position:relative;overflow:hidden;
+ padding:105px 0 90px;
+ background:
+ radial-gradient(ellipse at 85% 20%,#dbeafe 0,transparent 38%),
+ radial-gradient(ellipse at 10% 90%,#e0f2fe 0,transparent 35%),
+ #fff;
 }
-
-.logo {
-  font-size: 22px;
-  font-weight: bold;
-  color: var(--cyan);
+.hero-grid{
+ display:grid;grid-template-columns:1.1fr .9fr;
+ align-items:center;gap:55px
 }
-
-nav ul {
-  display: flex;
-  list-style: none;
-  gap: 20px;
-  flex-wrap: wrap;
+.eyebrow{
+ display:inline-flex;align-items:center;gap:9px;
+ background:#eff6ff;color:var(--blue);
+ padding:7px 14px;border-radius:30px;
+ font-size:13px;font-weight:800;border:1px solid #dbeafe
 }
-
-nav ul a {
-  color: var(--muted);
-  transition: .3s;
+.dot{width:8px;height:8px;background:#22c55e;border-radius:50%}
+.hero h1{
+ font-size:clamp(38px,5.5vw,66px);
+ line-height:1.25;font-weight:900;margin:23px 0 15px;
+ letter-spacing:-1.5px
 }
-
-nav ul a:hover {
-  color: var(--cyan);
+.gradient{
+ background:linear-gradient(90deg,#2563eb,#0ea5e9);
+ -webkit-background-clip:text;background-clip:text;color:transparent
 }
-
-.hero {
-  min-height: 590px;
-  display: flex;
-  align-items: center;
-  text-align: center;
-  background: radial-gradient(ellipse at top, #103b70 0%, transparent 65%);
+.hero-desc{font-size:17px;color:var(--muted);max-width:570px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-note{margin-top:27px;color:#98a2b3;font-size:13px}
+.hero-visual{position:relative;min-height:380px;display:grid;place-items:center}
+.visual-card{
+ width:min(100%,420px);padding:18px;
+ background:white;border:1px solid #e6edf7;
+ border-radius:25px;box-shadow:0 30px 80px #1d4ed820;
+ transform:rotate(-3deg);position:relative
 }
-
-.hero-content {
-  max-width: 850px;
-  margin: auto;
-  padding: 85px 0;
-  animation: appear 1s ease;
+.browser{border:1px solid var(--border);border-radius:15px;overflow:hidden}
+.browser-top{height:38px;background:#f8fafc;display:flex;align-items:center;gap:5px;padding:0 12px}
+.browser-top i{width:8px;height:8px;border-radius:50%;background:#cbd5e1}
+.browser-content{padding:23px;background:linear-gradient(140deg,#eff6ff,#fff)}
+.mock-title{font-size:23px;font-weight:900;line-height:1.4}
+.mock-line{height:8px;background:#dbeafe;border-radius:20px;margin-top:12px;width:80%}
+.mock-line.short{width:55%}
+.mock-button{width:95px;height:29px;background:var(--blue);border-radius:7px;margin-top:20px}
+.mock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:25px}
+.mock-grid div{height:85px;background:white;border:1px solid #e6edf7;border-radius:10px}
+.float-tag{
+ position:absolute;background:white;padding:12px 16px;
+ border-radius:13px;box-shadow:var(--shadow);
+ font-size:13px;font-weight:800;border:1px solid var(--border)
 }
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.tag-one{top:35px;right:-5px}
+.tag-two{bottom:35px;left:-10px}
+.section{padding:85px 0}
+.soft{background:var(--soft)}
+.section-head{text-align:center;margin-bottom:42px}
+.kicker{color:var(--blue);font-size:13px;font-weight:900;letter-spacing:1px}
+.section-head h2{font-size:clamp(28px,4vw,40px);font-weight:900;margin:7px 0}
+.section-head p{color:var(--muted);max-width:620px;margin:auto}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about-box{
+ background:white;border:1px solid var(--border);
+ border-radius:20px;padding:30px;box-shadow:var(--shadow)
 }
-
-.tag {
-  display: inline-block;
-  border: 1px solid var(--blue);
-  color: var(--cyan);
-  padding: 7px 20px;
-  border-radius: 30px;
-  margin-bottom: 25px;
+.about-box h3{font-size:25px;margin-bottom:12px}
+.about-box p{color:var(--muted)}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.stat{
+ background:white;border:1px solid var(--border);
+ padding:20px;border-radius:16px
 }
-
-.hero h1 {
-  font-size: clamp(35px, 7vw, 65px);
-  line-height: 1.3;
-  margin-bottom: 20px;
+.stat strong{display:block;color:var(--blue);font-size:25px}
+.stat span{color:var(--muted);font-size:13px}
+.filters{
+ display:flex;justify-content:center;flex-wrap:wrap;
+ gap:10px;margin-bottom:23px
 }
-
-.hero h1 span {
-  color: var(--cyan);
+.filter{
+ border:1px solid var(--border);background:white;
+ border-radius:30px;padding:9px 18px;
+ color:#475467;font-weight:800;font-size:13px
 }
-
-.hero p {
-  color: var(--muted);
-  font-size: 18px;
-  margin-bottom: 35px;
+.filter.active,.filter:hover{background:var(--blue);border-color:var(--blue);color:white}
+.search-wrap{max-width:430px;margin:0 auto 30px}
+.search{
+ width:100%;border:1px solid var(--border);border-radius:12px;
+ padding:13px 16px;background:white;outline:none
 }
-
-.btn {
-  display: inline-block;
-  background: linear-gradient(100deg, #087cff, #00c9e8);
-  padding: 12px 25px;
-  border-radius: 10px;
-  color: white;
-  font-weight: bold;
-  transition: .3s;
-  border: none;
-  cursor: pointer;
-  font-size: 15px;
+.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb15}
+.projects{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:23px
 }
-
-.btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 25px #008cff55;
+.project{
+ background:white;border:1px solid var(--border);
+ border-radius:18px;overflow:hidden;transition:.3s;
+ box-shadow:0 8px 24px rgba(16,24,40,.035)
 }
-
-.btn-outline {
-  background: transparent;
-  border: 1px solid var(--blue);
-  margin-right: 10px;
+.project:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.project-image{height:205px;position:relative;overflow:hidden;background:#eaf1ff}
+.project-image img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.project:hover img{transform:scale(1.06)}
+.project-status{
+ position:absolute;top:13px;right:13px;
+ background:white;padding:5px 10px;border-radius:20px;
+ font-size:11px;font-weight:900
 }
-
-section {
-  padding: 85px 0;
+.project-info{padding:20px}
+.project-info h3{font-size:19px;margin:7px 0}
+.project-info p{font-size:13px;color:var(--muted);min-height:55px}
+.project-category{font-size:11px;color:var(--blue);font-weight:900}
+.project-actions{display:flex;gap:9px;margin-top:17px}
+.project-actions a{
+ flex:1;text-align:center;padding:9px 10px;
+ border-radius:9px;background:#eff6ff;color:var(--blue);
+ font-size:12px;font-weight:900
 }
-
-.section-title {
-  text-align: center;
-  margin-bottom: 45px;
+.project-actions a:hover{background:var(--blue);color:white}
+.empty{text-align:center;color:var(--muted);padding:30px;display:none}
+.services{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px
 }
-
-.section-title h2 {
-  font-size: 35px;
-  margin-bottom: 10px;
+.service{
+ background:white;border:1px solid var(--border);
+ padding:25px;border-radius:17px;transition:.25s
 }
-
-.section-title p {
-  color: var(--muted);
+.service:hover{border-color:#93c5fd;transform:translateY(-5px)}
+.service-icon{
+ width:48px;height:48px;display:grid;place-items:center;
+ background:#eff6ff;border-radius:13px;font-size:23px;margin-bottom:15px
 }
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 22px;
+.service h3{font-size:18px;margin-bottom:7px}
+.service p{font-size:13px;color:var(--muted)}
+.skills{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.skill{
+ background:white;border:1px solid var(--border);
+ padding:11px 19px;border-radius:11px;font-size:14px;font-weight:800
 }
-
-.card {
-  background: var(--card);
-  padding: 30px 23px;
-  border: 1px solid #20314d;
-  border-radius: 16px;
-  transition: .3s;
+.process{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:15px
 }
-
-.card:hover {
-  transform: translateY(-7px);
-  border-color: var(--cyan);
+.step{background:white;border:1px solid var(--border);padding:22px;border-radius:16px}
+.step b{font-size:26px;color:var(--blue)}
+.step h3{font-size:17px;margin:7px 0}
+.step p{font-size:13px;color:var(--muted)}
+.contact-card{
+ background:linear-gradient(120deg,#1d4ed8,#0ea5e9);
+ border-radius:25px;padding:48px;color:white;
+ display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center
 }
-
-.card .icon {
-  font-size: 38px;
-  margin-bottom: 15px;
+.contact-card p{color:#dbeafe}
+.contact-form{display:grid;gap:11px}
+.contact-form input,.contact-form textarea{
+ width:100%;border:1px solid #ffffff55;
+ background:#ffffff15;color:white;padding:12px 14px;
+ border-radius:10px;outline:none
 }
-
-.card h3 {
-  margin-bottom: 12px;
-  color: var(--cyan);
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#dbeafe}
+.contact-form textarea{min-height:100px;resize:vertical}
+.contact-form button{
+ border:0;border-radius:10px;padding:12px;
+ background:white;color:#1d4ed8;font-weight:900
 }
-
-.card p {
-  color: var(--muted);
-  margin-bottom: 8px;
+footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted)}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.footer-inner strong{color:var(--dark)}
+.reveal{opacity:0;transform:translateY(22px);transition:.65s}
+.reveal.show{opacity:1;transform:none}
+body.en .hero,body.en .section-head{text-align:left}
+body.en .section-head p{margin:0}
+body.en .section-head{text-align:center}
+body.en .project-status{right:auto;left:13px}
+body.en .tag-one{right:auto;left:-5px}
+body.en .tag-two{left:auto;right:-10px}
+body.en .contact-form{text-align:left}
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:1fr;gap:25px}
+ .hero-visual{min-height:330px}
+ .projects{grid-template-columns:repeat(2,1fr)}
+ .services{grid-template-columns:repeat(2,1fr)}
+ .process{grid-template-columns:repeat(2,1fr)}
 }
-
-.projects {
-  background: #0b1221;
+@media(max-width:650px){
+ .nav{min-height:68px}
+ .menu-btn{display:block}
+ .navlinks{
+  display:none;position:absolute;top:68px;right:0;left:0;
+  background:white;border-bottom:1px solid var(--border);
+  padding:20px;flex-direction:column;gap:16px
+ }
+ .navlinks.open{display:flex}
+ .nav-actions .primary{display:none}
+ .hero{padding:65px 0}
+ .hero-visual{min-height:290px}
+ .visual-card{width:90%}
+ .float-tag{font-size:11px}
+ .section{padding:65px 0}
+ .about-grid,.contact-card{grid-template-columns:1fr}
+ .projects,.services{grid-template-columns:1fr}
+ .process{grid-template-columns:1fr 1fr}
+ .contact-card{padding:27px}
+ .hero-desc{font-size:15px}
 }
-
-.project {
-  background: linear-gradient(145deg, #142644, #0c1425);
-  min-height: 200px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  border-radius: 15px;
-  border: 1px solid #253c60;
-  padding: 25px;
-  transition: .3s;
-}
-
-.project:hover {
-  transform: translateY(-6px);
-  border-color: var(--cyan);
-}
-
-.project .icon {
-  font-size: 42px;
-}
-
-.project h3 {
-  margin: 10px 0;
-  color: var(--cyan);
-}
-
-.project p {
-  color: var(--muted);
-}
-
-.price {
-  font-size: 29px;
-  font-weight: bold;
-  color: #00e5a0;
-  margin: 15px 0;
-}
-
-.price-card {
-  text-align: center;
-}
-
-.featured {
-  border: 2px solid var(--blue);
-  transform: scale(1.03);
-}
-
-.price-card .btn {
-  margin-top: 15px;
-}
-
-.about {
-  text-align: center;
-  background: #0c1425;
-}
-
-.about-content {
-  max-width: 750px;
-  margin: auto;
-}
-
-.about-content p {
-  color: var(--muted);
-  font-size: 17px;
-}
-
-.contact-box {
-  max-width: 650px;
-  margin: auto;
-  background: var(--card);
-  border: 1px solid #20314d;
-  padding: 30px;
-  border-radius: 17px;
-}
-
-input, select, textarea {
-  display: block;
-  width: 100%;
-  padding: 15px;
-  margin-bottom: 17px;
-  background: #080f20;
-  color: white;
-  border: 1px solid #263b5c;
-  border-radius: 9px;
-  outline: none;
-  font-size: 15px;
-}
-
-input:focus, textarea:focus, select:focus {
-  border-color: var(--cyan);
-}
-
-select option {
-  background: #111a2d;
-}
-
-textarea {
-  min-height: 130px;
-  resize: vertical;
-}
-
-.contact-box button {
-  width: 100%;
-}
-
-footer {
-  text-align: center;
-  padding: 28px 15px;
-  background: #050914;
-  border-top: 1px solid #20314d;
-  color: var(--muted);
-}
-
-footer span {
-  color: var(--cyan);
-}
-
-@media(max-width:700px) {
-  nav {
-    flex-direction: column;
-    padding: 15px 0;
-  }
-
-  nav ul {
-    gap: 12px;
-    justify-content: center;
-    font-size: 13px;
-  }
-
-  .hero {
-    min-height: 500px;
-  }
-
-  section {
-    padding: 60px 0;
-  }
-
-  .hero p {
-    font-size: 16px;
-  }
-
-  .btn-outline {
-    margin: 10px 0 0;
-  }
-
-  .featured {
-    transform: none;
-  }
+@media(max-width:390px){
+ .process{grid-template-columns:1fr}
+ .logo{font-size:18px}
 }
 </style>
 </head>
 
 <body>
+<header class="topbar">
+ <div class="container nav">
+  <a class="logo" href="#home">ABDO <span>WEB STUDIO</span></a>
 
-<header>
-  <div class="container">
-    <nav>
-      <a href="#home" class="logo">ABDO WEB STUDIO</a>
+  <nav class="navlinks" id="navlinks">
+   <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+   <a href="#about" data-ar="من أنا" data-en="About">من أنا</a>
+   <a href="#projects" data-ar="أعمالي" data-en="Portfolio">أعمالي</a>
+   <a href="#services" data-ar="خدماتي" data-en="Services">خدماتي</a>
+   <a href="#contact" data-ar="تواصل معي" data-en="Contact">تواصل معي</a>
+  </nav>
 
-      <ul>
-        <li><a href="#home">الرئيسية</a></li>
-        <li><a href="#services">الخدمات</a></li>
-        <li><a href="#projects">أعمالنا</a></li>
-        <li><a href="#pricing">الأسعار</a></li>
-        <li><a href="#about">من نحن</a></li>
-        <li><a href="#contact">تواصل معنا</a></li>
-      </ul>
-    </nav>
+  <div class="nav-actions">
+   <button class="lang" id="langBtn">EN</button>
+   <a class="primary" href="#contact" data-ar="ابدأ مشروعك" data-en="Start a Project">ابدأ مشروعك</a>
+   <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
   </div>
+ </div>
 </header>
 
 <main>
-
-<!-- الرئيسية -->
 <section class="hero" id="home">
-  <div class="container">
-    <div class="hero-content">
-
-      <div class="tag">🚀 عالم الإبداع والتكنولوجيا</div>
-
-      <h1>
-        نصنع لك موقعك
-        <span>الإلكتروني باحترافية</span>
-      </h1>
-
-      <p>
-        نحول أفكارك إلى مواقع إلكترونية عصرية
-        وسريعة ومتوافقة مع جميع الأجهزة.
-      </p>
-
-      <a href="#contact" class="btn">اطلب موقعك الآن</a>
-      <a href="#services" class="btn btn-outline">اكتشف خدماتنا</a>
-
-    </div>
+ <div class="container hero-grid">
+  <div class="reveal">
+   <span class="eyebrow"><i class="dot"></i><span data-ar="أهلاً بك في عالمي الرقمي" data-en="Welcome to my digital world">أهلاً بك في عالمي الرقمي</span></span>
+   <h1>
+    <span data-ar="أصنع تجارب رقمية" data-en="Building Digital">أصنع تجارب رقمية</span><br>
+    <span class="gradient" data-ar="تترك انطباعاً" data-en="Experiences">تترك انطباعاً</span>
+   </h1>
+   <p class="hero-desc" data-ar="أنا عبدو سعد، مطور ومصمم مواقع إلكترونية. أعمل على تحويل الأفكار إلى مواقع عصرية وسريعة وسهلة الاستخدام." data-en="I'm Abdo Saad, a web designer and developer creating modern, responsive and user-friendly digital experiences.">أنا عبدو سعد، مطور ومصمم مواقع إلكترونية. أعمل على تحويل الأفكار إلى مواقع عصرية وسريعة وسهلة الاستخدام.</p>
+   <div class="hero-buttons">
+    <a href="#projects" class="primary" data-ar="استكشف أعمالي ↙" data-en="Explore My Work ↙">استكشف أعمالي ↙</a>
+    <a href="#contact" class="secondary" data-ar="لنتحدث عن مشروعك" data-en="Let's Talk">لنتحدث عن مشروعك</a>
+   </div>
+   <div class="hero-note" data-ar="تصميم إبداعي • تطوير ويب • أفكار رقمية" data-en="Creative Design • Web Development • Digital Ideas">تصميم إبداعي • تطوير ويب • أفكار رقمية</div>
   </div>
+
+  <div class="hero-visual reveal">
+   <div class="visual-card">
+    <div class="browser">
+     <div class="browser-top"><i></i><i></i><i></i></div>
+     <div class="browser-content">
+      <div class="mock-title">ABDO WEB<br><span class="gradient">STUDIO.</span></div>
+      <div class="mock-line"></div>
+      <div class="mock-line short"></div>
+      <div class="mock-button"></div>
+      <div class="mock-grid"><div></div><div></div><div></div></div>
+     </div>
+    </div>
+   </div>
+   <div class="float-tag tag-one">✦ Creative Developer</div>
+   <div class="float-tag tag-two">⌘ Digital Creator</div>
+  </div>
+ </div>
 </section>
 
-<!-- الخدمات -->
-<section id="services">
-  <div class="container">
-
-    <div class="section-title">
-      <h2>خدماتنا</h2>
-      <p>نساعدك على تحويل مشروعك إلى عالم الإنترنت.</p>
-    </div>
-
-    <div class="cards">
-
-      <div class="card">
-        <div class="icon">🌐</div>
-        <h3>تصميم المواقع</h3>
-        <p>مواقع احترافية للشركات والمشروعات والأفراد.</p>
-      </div>
-
-      <div class="card">
-        <div class="icon">🛒</div>
-        <h3>المتاجر الإلكترونية</h3>
-        <p>واجهات متاجر لعرض المنتجات واستقبال الطلبات.</p>
-      </div>
-
-      <div class="card">
-        <div class="icon">📱</div>
-        <h3>تصميم متجاوب</h3>
-        <p>مواقع تعمل على الهاتف والكمبيوتر والتابلت.</p>
-      </div>
-
-      <div class="card">
-        <div class="icon">⚡</div>
-        <h3>تطوير المواقع</h3>
-        <p>تطوير صفحات الويب وإضافة المميزات والتفاعلات.</p>
-      </div>
-
-    </div>
+<section class="section" id="about">
+ <div class="container">
+  <div class="section-head reveal">
+   <span class="kicker" data-ar="تعرف عليّ" data-en="ABOUT ME">تعرف عليّ</span>
+   <h2 data-ar="من الفكرة إلى تجربة رقمية" data-en="From Idea to Digital Experience">من الفكرة إلى تجربة رقمية</h2>
+   <p data-ar="أؤمن أن الموقع الجيد يجمع بين الشكل الجميل وسهولة الاستخدام." data-en="I believe a great website combines beautiful design with a smooth user experience.">أؤمن أن الموقع الجيد يجمع بين الشكل الجميل وسهولة الاستخدام.</p>
   </div>
+  <div class="about-grid">
+   <div class="about-box reveal">
+    <h3 data-ar="أنا عبدو سعد 👋" data-en="I'm Abdo Saad 👋">أنا عبدو سعد 👋</h3>
+    <p data-ar="مهتم بالبرمجة وتصميم وتطوير المواقع. أتعلم باستمرار وأعمل على بناء مشاريع رقمية تساعد أصحاب الأفكار على تقديم أعمالهم عبر الإنترنت بصورة مميزة. هذا الموقع هو معرض لأعمالي وتطوري." data-en="I'm passionate about programming and web development. I keep learning and building digital projects that help people present their ideas online. This website showcases my projects and progress.">مهتم بالبرمجة وتصميم وتطوير المواقع. أتعلم باستمرار وأعمل على بناء مشاريع رقمية تساعد أصحاب الأفكار على تقديم أعمالهم عبر الإنترنت بصورة مميزة. هذا الموقع هو معرض لأعمالي وتطوري.</p>
+   </div>
+   <div class="stat-grid reveal">
+    <div class="stat"><strong>Web</strong><span data-ar="تصميم وتطوير المواقع" data-en="Web Design & Development">تصميم وتطوير المواقع</span></div>
+    <div class="stat"><strong>UI/UX</strong><span data-ar="تجربة المستخدم والواجهات" data-en="User Interface & Experience">تجربة المستخدم والواجهات</span></div>
+    <div class="stat"><strong>Ideas</strong><span data-ar="تحويل الأفكار إلى مشاريع" data-en="Turning Ideas Into Projects">تحويل الأفكار إلى مشاريع</span></div>
+    <div class="stat"><strong>Learning</strong><span data-ar="تعلم وتطوير مستمر" data-en="Continuous Learning">تعلم وتطوير مستمر</span></div>
+   </div>
+  </div>
+ </div>
 </section>
 
-<!-- الأعمال -->
-<section class="projects" id="projects">
-  <div class="container">
-
-    <div class="section-title">
-      <h2>نماذج أعمالنا</h2>
-      <p>نماذج تجريبية لأنواع المواقع التي نقدمها.</p>
-    </div>
-
-    <div class="cards">
-
-      <div class="project">
-        <div class="icon">🍔</div>
-        <h3>موقع مطعم</h3>
-        <p>تصميم تجريبي لعرض الوجبات والخدمات.</p>
-      </div>
-
-      <div class="project">
-        <div class="icon">👕</div>
-        <h3>متجر ملابس</h3>
-        <p>تصميم تجريبي لعرض المنتجات.</p>
-      </div>
-
-      <div class="project">
-        <div class="icon">💼</div>
-        <h3>موقع شركة</h3>
-        <p>تصميم تجريبي لعرض خدمات الشركات.</p>
-      </div>
-
-    </div>
+<section class="section soft" id="projects">
+ <div class="container">
+  <div class="section-head reveal">
+   <span class="kicker" data-ar="معرض الأعمال" data-en="MY PORTFOLIO">معرض الأعمال</span>
+   <h2 data-ar="مشاريع أفتخر بعرضها" data-en="Selected Projects">مشاريع أفتخر بعرضها</h2>
+   <p data-ar="تصفح النماذج والمشاريع التي أعمل عليها. اضغط على عرض المشروع لتجربته." data-en="Explore my demos and projects. Click View Project to try them.">تصفح النماذج والمشاريع التي أعمل عليها. اضغط على عرض المشروع لتجربته.</p>
   </div>
+
+  <div class="filters reveal" id="filters">
+   <button class="filter active" data-filter="all" data-ar="الكل" data-en="All">الكل</button>
+   <button class="filter" data-filter="restaurant" data-ar="مطاعم" data-en="Restaurants">مطاعم</button>
+   <button class="filter" data-filter="business" data-ar="أعمال وشركات" data-en="Business">أعمال وشركات</button>
+   <button class="filter" data-filter="tools" data-ar="أدوات ومشاريع" data-en="Tools & Projects">أدوات ومشاريع</button>
+  </div>
+
+  <div class="search-wrap reveal">
+   <input class="search" id="projectSearch" type="search" placeholder="ابحث عن مشروع..." data-placeholder-ar="ابحث عن مشروع..." data-placeholder-en="Search projects...">
+  </div>
+
+  <div class="projects" id="projectList">
+   <article class="project reveal" data-category="restaurant" data-name="tasty restaurant مطعم">
+    <div class="project-image">
+     <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900" alt="Restaurant website" loading="lazy">
+     <span class="project-status" data-ar="نموذج تجريبي" data-en="Demo Project">نموذج تجريبي</span>
+    </div>
+    <div class="project-info">
+     <span class="project-category" data-ar="مطاعم • Restaurant" data-en="Restaurant • Food">مطاعم • Restaurant</span>
+     <h3>TASTY Restaurant</h3>
+     <p data-ar="نموذج موقع مطعم بقائمة طعام وتصنيفات وسلة طلبات وإرسال الطلب عبر واتساب." data-en="A restaurant website demo featuring a menu, categories, shopping cart and WhatsApp ordering.">نموذج موقع مطعم بقائمة طعام وتصنيفات وسلة طلبات وإرسال الطلب عبر واتساب.</p>
+     <div class="project-actions">
+      <a href="restaurant.html" target="_blank" rel="noopener" data-ar="عرض المشروع ↗" data-en="View Project ↗">عرض المشروع ↗</a>
+     </div>
+    </div>
+   </article>
+
+   <article class="project reveal" data-category="business" data-name="abdo web studio portfolio">
+    <div class="project-image">
+     <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900" alt="Web design project" loading="lazy">
+     <span class="project-status" data-ar="مشروع شخصي" data-en="Personal Project">مشروع شخصي</span>
+    </div>
+    <div class="project-info">
+     <span class="project-category" data-ar="تصميم ويب • Portfolio" data-en="Web Design • Portfolio">تصميم ويب • Portfolio</span>
+     <h3>ABDO WEB STUDIO</h3>
+     <p data-ar="معرض أعمالي الشخصي لعرض المشاريع والخدمات ومشاركة رحلتي في تطوير الويب." data-en="My personal portfolio to showcase projects, services and my web development journey.">معرض أعمالي الشخصي لعرض المشاريع والخدمات ومشاركة رحلتي في تطوير الويب.</p>
+     <div class="project-actions">
+      <a href="#home" data-ar="أنت هنا الآن" data-en="Current Page">أنت هنا الآن</a>
+     </div>
+    </div>
+   </article>
+
+   <article class="project reveal" data-category="tools" data-name="future project upcoming">
+    <div class="project-image">
+     <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=900" alt="Creative digital project" loading="lazy">
+     <span class="project-status" data-ar="قريباً" data-en="Coming Soon">قريباً</span>
+    </div>
+    <div class="project-info">
+     <span class="project-category" data-ar="مشروع جديد" data-en="New Project">مشروع جديد</span>
+     <h3 data-ar="مشروع قادم" data-en="Upcoming Project">مشروع قادم</h3>
+     <p data-ar="سيتم إضافة مشروعي القادم هنا مع صورة ورابط مباشر بعد الانتهاء منه." data-en="My next project will appear here with a preview image and a live link when ready.">سيتم إضافة مشروعي القادم هنا مع صورة ورابط مباشر بعد الانتهاء منه.</p>
+     <div class="project-actions">
+      <a href="#contact" data-ar="تابع جديدي" data-en="Stay Tuned">تابع جديدي</a>
+     </div>
+    </div>
+   </article>
+  </div>
+  <div class="empty" id="emptyMessage" data-ar="لا توجد مشاريع مطابقة لبحثك." data-en="No matching projects found.">لا توجد مشاريع مطابقة لبحثك.</div>
+ </div>
 </section>
 
-<!-- الأسعار -->
-<section id="pricing">
-  <div class="container">
-
-    <div class="section-title">
-      <h2>باقات الأسعار</h2>
-      <p>اختر الباقة المناسبة لمشروعك.</p>
-    </div>
-
-    <div class="cards">
-
-      <div class="card price-card">
-        <div class="icon">🚀</div>
-        <h3>باقة البداية</h3>
-        <div class="price">500 جنيه</div>
-        <p>موقع تعريفي بسيط</p>
-        <p>تصميم متجاوب</p>
-        <p>زر واتساب</p>
-        <a href="#contact" class="btn">اطلب الباقة</a>
-      </div>
-
-      <div class="card price-card featured">
-        <div class="icon">💎</div>
-        <h3>باقة الاحتراف</h3>
-        <div class="price">1000 جنيه</div>
-        <p>حتى 5 صفحات</p>
-        <p>تصميم احترافي</p>
-        <p>معرض أعمال</p>
-        <a href="#contact" class="btn">اطلب الباقة</a>
-      </div>
-
-      <div class="card price-card">
-        <div class="icon">🛒</div>
-        <h3>باقة المتجر</h3>
-        <div class="price">2000 جنيه</div>
-        <p>واجهة متجر إلكتروني</p>
-        <p>عرض المنتجات</p>
-        <p>تصميم متجاوب</p>
-        <a href="#contact" class="btn">اطلب الباقة</a>
-      </div>
-
-    </div>
-
-    <p style="text-align:center;color:#a6b3c8;margin-top:30px">
-      الأسعار مبدئية، ويتم تحديد التكلفة النهائية حسب تفاصيل المشروع.
-    </p>
-
+<section class="section" id="services">
+ <div class="container">
+  <div class="section-head reveal">
+   <span class="kicker" data-ar="ماذا أقدم؟" data-en="WHAT I DO">ماذا أقدم؟</span>
+   <h2 data-ar="خدمات رقمية متنوعة" data-en="Digital Services">خدمات رقمية متنوعة</h2>
+   <p data-ar="مجالات أعمل على تطوير مهاراتي ومشاريعي فيها." data-en="Areas where I build projects and continue developing my skills.">مجالات أعمل على تطوير مهاراتي ومشاريعي فيها.</p>
   </div>
+  <div class="services">
+   <div class="service reveal"><div class="service-icon">🌐</div><h3 data-ar="تصميم المواقع" data-en="Website Design">تصميم المواقع</h3><p data-ar="تصميم صفحات عصرية ومتجاوبة مع الموبايل والكمبيوتر." data-en="Modern responsive websites for mobile and desktop.">تصميم صفحات عصرية ومتجاوبة مع الموبايل والكمبيوتر.</p></div>
+   <div class="service reveal"><div class="service-icon">🛒</div><h3 data-ar="المتاجر الإلكترونية" data-en="Online Stores">المتاجر الإلكترونية</h3><p data-ar="واجهات متاجر لعرض المنتجات وتسهيل تجربة التسوق." data-en="Storefronts for showcasing products and improving shopping experiences.">واجهات متاجر لعرض المنتجات وتسهيل تجربة التسوق.</p></div>
+   <div class="service reveal"><div class="service-icon">🍔</div><h3 data-ar="مواقع المطاعم" data-en="Restaurant Websites">مواقع المطاعم</h3><p data-ar="قوائم طعام رقمية وصفحات طلبات للمطاعم والكافيهات." data-en="Digital menus and ordering pages for restaurants and cafes.">قوائم طعام رقمية وصفحات طلبات للمطاعم والكافيهات.</p></div>
+   <div class="service reveal"><div class="service-icon">🏢</div><h3 data-ar="مواقع الشركات" data-en="Business Websites">مواقع الشركات</h3><p data-ar="مواقع تعريفية لعرض الخدمات والمعلومات وطرق التواصل." data-en="Business websites to present services and contact information.">مواقع تعريفية لعرض الخدمات والمعلومات وطرق التواصل.</p></div>
+   <div class="service reveal"><div class="service-icon">⚡</div><h3 data-ar="أدوات الويب" data-en="Web Tools">أدوات الويب</h3><p data-ar="أفكار وأدوات تفاعلية تعمل مباشرة من المتصفح." data-en="Interactive tools and useful browser-based experiences.">أفكار وأدوات تفاعلية تعمل مباشرة من المتصفح.</p></div>
+   <div class="service reveal"><div class="service-icon">🤖</div><h3 data-ar="مشاريع الذكاء الاصطناعي" data-en="AI Projects">مشاريع الذكاء الاصطناعي</h3><p data-ar="تجارب ومشاريع رقمية مرتبطة بتقنيات الذكاء الاصطناعي." data-en="Digital experiments and projects involving AI technologies.">تجارب ومشاريع رقمية مرتبطة بتقنيات الذكاء الاصطناعي.</p></div>
+  </div>
+ </div>
 </section>
 
-<!-- من نحن -->
-<section class="about" id="about">
-  <div class="container">
-
-    <div class="about-content">
-      <div class="section-title">
-        <h2>من نحن؟</h2>
-      </div>
-
-      <p>
-        ABDO WEB STUDIO مشروع متخصص في تصميم وتطوير
-        مواقع الويب. هدفنا تقديم تصميمات عصرية وتجربة
-        استخدام سهلة ومميزة، ومساعدة أصحاب المشروعات
-        على الوصول إلى عملائهم عبر الإنترنت.
-      </p>
-    </div>
-
+<section class="section soft" id="skills">
+ <div class="container">
+  <div class="section-head reveal">
+   <span class="kicker" data-ar="التقنيات" data-en="TECHNOLOGIES">التقنيات</span>
+   <h2 data-ar="الأدوات التي أتعلم وأعمل بها" data-en="Tools & Technologies">الأدوات التي أتعلم وأعمل بها</h2>
+   <p data-ar="أضيف هنا التقنيات التي أستخدمها فعلياً في مشاريعي." data-en="Technologies I use and practice in my projects.">أضيف هنا التقنيات التي أستخدمها فعلياً في مشاريعي.</p>
   </div>
+  <div class="skills reveal">
+   <span class="skill">HTML5</span><span class="skill">CSS3</span>
+   <span class="skill">JavaScript</span><span class="skill">Python</span>
+   <span class="skill">GitHub</span><span class="skill">Responsive Design</span>
+   <span class="skill">Web UI</span>
+  </div>
+ </div>
 </section>
 
-<!-- التواصل -->
-<section id="contact">
-  <div class="container">
-
-    <div class="section-title">
-      <h2>اطلب موقعك الآن</h2>
-      <p>أرسل تفاصيل مشروعك وسنتواصل معك.</p>
-    </div>
-
-    <div class="contact-box">
-
-      <form id="orderForm">
-
-        <input type="text" id="name"
-          placeholder="اسمك" required>
-
-        <input type="email" id="email"
-          placeholder="البريد الإلكتروني (اختياري)">
-
-        <select id="service" required>
-          <option value="">اختر الخدمة المطلوبة</option>
-          <option>باقة البداية - 500 جنيه</option>
-          <option>باقة الاحتراف - 1000 جنيه</option>
-          <option>باقة المتجر - 2000 جنيه</option>
-          <option>تصميم موقع شركة</option>
-          <option>تصميم موقع شخصي</option>
-          <option>خدمة أخرى</option>
-        </select>
-
-        <textarea id="details"
-          placeholder="اكتب تفاصيل مشروعك..."
-          required></textarea>
-
-        <button type="submit" class="btn">
-          إرسال الطلب عبر واتساب
-        </button>
-
-      </form>
-
-    </div>
+<section class="section" id="process">
+ <div class="container">
+  <div class="section-head reveal">
+   <span class="kicker" data-ar="طريقة العمل" data-en="MY PROCESS">طريقة العمل</span>
+   <h2 data-ar="كيف تتحول الفكرة إلى موقع؟" data-en="How Does an Idea Become a Website?">كيف تتحول الفكرة إلى موقع؟</h2>
   </div>
+  <div class="process">
+   <div class="step reveal"><b>01</b><h3 data-ar="فهم الفكرة" data-en="Understand">فهم الفكرة</h3><p data-ar="معرفة هدف الموقع وما يحتاجه صاحبه." data-en="Understand the goal and requirements.">معرفة هدف الموقع وما يحتاجه صاحبه.</p></div>
+   <div class="step reveal"><b>02</b><h3 data-ar="التصميم" data-en="Design">التصميم</h3><p data-ar="اختيار الشكل والألوان وتنظيم الصفحات." data-en="Plan the look, colors and layout.">اختيار الشكل والألوان وتنظيم الصفحات.</p></div>
+   <div class="step reveal"><b>03</b><h3 data-ar="التطوير" data-en="Development">التطوير</h3><p data-ar="تحويل التصميم إلى موقع تفاعلي." data-en="Turn the design into a working website.">تحويل التصميم إلى موقع تفاعلي.</p></div>
+   <div class="step reveal"><b>04</b><h3 data-ar="المراجعة" data-en="Review">المراجعة</h3><p data-ar="مراجعة الصفحات وتجربة الموقع قبل التسليم." data-en="Review and test the website before delivery.">مراجعة الصفحات وتجربة الموقع قبل التسليم.</p></div>
+  </div>
+ </div>
 </section>
 
+<section class="section" id="contact">
+ <div class="container">
+  <div class="contact-card reveal">
+   <div>
+    <span class="kicker" style="color:#bfdbfe" data-ar="لديك فكرة؟" data-en="HAVE AN IDEA?">لديك فكرة؟</span>
+    <h2 style="font-size:34px;margin:10px 0" data-ar="دعنا نصنع شيئاً مميزاً" data-en="Let's Build Something Great">دعنا نصنع شيئاً مميزاً</h2>
+    <p data-ar="اكتب تفاصيل فكرتك وسأساعدك في مناقشة الخطوات المناسبة لتنفيذها." data-en="Tell me about your idea and let's discuss the right next steps.">اكتب تفاصيل فكرتك وسأساعدك في مناقشة الخطوات المناسبة لتنفيذها.</p>
+   </div>
+   <form class="contact-form" id="contactForm">
+    <input id="clientName" required maxlength="70" placeholder="اسمك" data-placeholder-ar="اسمك" data-placeholder-en="Your name">
+    <input id="clientType" required maxlength="100" placeholder="نوع الموقع الذي تريده" data-placeholder-ar="نوع الموقع الذي تريده" data-placeholder-en="What kind of website do you need?">
+    <textarea id="clientMessage" maxlength="1000" placeholder="اكتب تفاصيل مشروعك..." data-placeholder-ar="اكتب تفاصيل مشروعك..." data-placeholder-en="Tell me about your project..."></textarea>
+    <button type="submit" data-ar="إرسال الطلب عبر واتساب ↗" data-en="Send via WhatsApp ↗">إرسال الطلب عبر واتساب ↗</button>
+   </form>
+  </div>
+ </div>
+</section>
 </main>
 
 <footer>
-  <p>
-    © 2026 <span>ABDO WEB STUDIO</span>
-    - جميع الحقوق محفوظة
-  </p>
-  <p>Designed with passion 💙</p>
+ <div class="container footer-inner">
+  <strong>ABDO WEB STUDIO</strong>
+  <span data-ar="صُنع بشغف بواسطة عبدو سعد © 2026" data-en="Created with passion by Abdo Saad © 2026">صُنع بشغف بواسطة عبدو سعد © 2026</span>
+ </div>
 </footer>
 
 <script>
+// ضع رقم واتساب الخاص بك هنا بصيغة دولية بدون +
+const WHATSAPP_NUMBER = "201223862890";
 
-// اكتب رقم واتسابك بصيغة دولية بدون +
-const WHATSAPP_NUMBER = "201XXXXXXXXX";
+let currentLanguage = "ar";
+let currentFilter = "all";
 
-document.getElementById("orderForm")
-.addEventListener("submit", function(e) {
+const langBtn = document.getElementById("langBtn");
+const menuBtn = document.getElementById("menuBtn");
+const navlinks = document.getElementById("navlinks");
 
-  e.preventDefault();
+function setLanguage(lang){
+ currentLanguage = lang;
+ document.documentElement.lang = lang;
+ document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+ document.body.classList.toggle("en",lang === "en");
 
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const service = document.getElementById("service").value;
-  const details = document.getElementById("details").value.trim();
+ document.querySelectorAll("[data-ar][data-en]").forEach(el=>{
+  el.textContent = el.dataset[lang];
+ });
 
-  if (!name || !service || !details) {
-    alert("من فضلك أكمل البيانات المطلوبة");
-    return;
-  }
+ document.querySelectorAll("[data-placeholder-ar]").forEach(el=>{
+  el.placeholder = el.dataset["placeholder"+(lang === "ar" ? "Ar" : "En")];
+ });
 
-  if (WHATSAPP_NUMBER === "201XXXXXXXXX") {
-    alert("يرجى إضافة رقم واتساب الحقيقي في الكود");
-    return;
-  }
+ document.getElementById("projectSearch").placeholder =
+  lang === "ar" ? "ابحث عن مشروع..." : "Search projects...";
 
-  const message =
-`طلب جديد من ABDO WEB STUDIO
+ langBtn.textContent = lang === "ar" ? "EN" : "عربي";
+ updateFilters();
+ filterProjects();
+}
 
-الاسم: ${name}
-البريد الإلكتروني: ${email || "غير محدد"}
-الخدمة: ${service}
-
-تفاصيل المشروع:
-${details}`;
-
-  const url =
-    "https://wa.me/" + WHATSAPP_NUMBER +
-    "?text=" + encodeURIComponent(message);
-
-  window.open(url, "_blank");
-
+langBtn.addEventListener("click",()=>{
+ setLanguage(currentLanguage === "ar" ? "en" : "ar");
 });
 
-</script>
+menuBtn.addEventListener("click",()=>{
+ navlinks.classList.toggle("open");
+});
 
+navlinks.querySelectorAll("a").forEach(a=>{
+ a.addEventListener("click",()=>navlinks.classList.remove("open"));
+});
+
+function updateFilters(){
+ document.querySelectorAll(".filter").forEach(btn=>{
+  btn.classList.toggle("active",btn.dataset.filter === currentFilter);
+ });
+}
+
+document.querySelectorAll(".filter").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  currentFilter = btn.dataset.filter;
+  updateFilters();
+  filterProjects();
+ });
+});
+
+document.getElementById("projectSearch").addEventListener("input",filterProjects);
+
+function filterProjects(){
+ const search = document.getElementById("projectSearch").value.trim().toLowerCase();
+ let count = 0;
+
+ document.querySelectorAll(".project").forEach(card=>{
+  const category = card.dataset.category;
+  const name = card.dataset.name.toLowerCase();
+  const title = card.querySelector("h3").textContent.toLowerCase();
+  const description = card.querySelector("p").textContent.toLowerCase();
+
+  const categoryMatch = currentFilter === "all" || category === currentFilter;
+  const searchMatch = !search || (name+" "+title+" "+description).includes(search);
+  const visible = categoryMatch && searchMatch;
+
+  card.style.display = visible ? "" : "none";
+  if(visible) count++;
+ });
+
+ document.getElementById("emptyMessage").style.display = count ? "none" : "block";
+}
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ if(WHATSAPP_NUMBER.includes("X") || WHATSAPP_NUMBER.length < 10){
+  alert(currentLanguage === "ar"
+   ? "من فضلك ضع رقم واتساب الصحيح داخل الكود أولاً."
+   : "Please add your WhatsApp number in the code first.");
+  return;
+ }
+
+ const name = document.getElementById("clientName").value.trim();
+ const type = document.getElementById("clientType").value.trim();
+ const message = document.getElementById("clientMessage").value.trim();
+
+ const text = currentLanguage === "ar"
+  ? `مرحباً عبدو، أريد الاستفسار عن مشروع جديد.%0Aالاسم: ${encodeURIComponent(name)}%0Aنوع الموقع: ${encodeURIComponent(type)}%0Aالتفاصيل: ${encodeURIComponent(message)}`
+  : `Hello Abdo, I want to discuss a new project.%0AName: ${encodeURIComponent(name)}%0AWebsite type: ${encodeURIComponent(type)}%0ADetails: ${encodeURIComponent(message)}`;
+
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`,"_blank");
+});
+
+const observer = new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("show");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+setLanguage("ar");
+</script>
 </body>
 </html>
