@@ -2,12 +2,24 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta name="google-site-verification" content="eTCnmevm0NOUsx-O9LsfbFSLwgu8Z0rNr6SIGergCvE" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="ABDO WEB STUDIO - Web design, development and digital experiences.">
-<title>ABDO WEB STUDIO | Digital Experiences</title>
+
+<meta name="google-site-verification" content="eTCnmevm0NOUsx-O9LsfbFSLwgu8Z0rNr6SIGergCvE">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://20069213.github.io/abdo-web-studio/">
+
+<meta name="description" content="ABDO WEB STUDIO - تصميم وتطوير مواقع إلكترونية ومتاجر ومواقع مطاعم ومشاريع رقمية بواسطة عبدو سعد.">
+<meta name="keywords" content="ABDO WEB STUDIO, تصميم مواقع, تطوير مواقع, متاجر إلكترونية, مواقع مطاعم, برمجة, عبدو سعد">
+<meta name="author" content="Abdo Saad">
+
+<meta property="og:title" content="ABDO WEB STUDIO | تصميم وتطوير المواقع">
+<meta property="og:description" content="معرض أعمال عبدو سعد في تصميم وتطوير المواقع والمشاريع الرقمية.">
+<meta property="og:url" content="https://20069213.github.io/abdo-web-studio/">
+<meta property="og:type" content="website">
+
+<title>ABDO WEB STUDIO | تصميم وتطوير المواقع</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,45 +27,162 @@
 
 <style>
 :root{
- --blue:#2563eb;--blue2:#0ea5e9;--dark:#101828;
- --muted:#667085;--bg:#fff;--soft:#f5f8ff;
- --border:#e7ecf4;--shadow:0 15px 45px rgba(16,24,40,.07)
+ --blue:#2563eb;
+ --blue2:#0ea5e9;
+ --dark:#101828;
+ --muted:#667085;
+ --bg:#fff;
+ --soft:#f5f8ff;
+ --border:#e7ecf4;
+ --shadow:0 15px 45px rgba(16,24,40,.07)
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:'Cairo',sans-serif;color:var(--dark);background:var(--bg);line-height:1.8;overflow-x:hidden}
+body{
+ font-family:'Cairo',sans-serif;
+ color:var(--dark);
+ background:var(--bg);
+ line-height:1.8;
+ overflow-x:hidden
+}
 body.en{font-family:'Inter',sans-serif}
 a{text-decoration:none;color:inherit}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
 .container{width:min(1160px,91%);margin:auto}
-.topbar{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.93);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
-.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+
+.topbar{
+ position:sticky;
+ top:0;
+ z-index:1000;
+ background:rgba(255,255,255,.93);
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid var(--border)
+}
+.nav{
+ min-height:78px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px
+}
 .logo{font-size:22px;font-weight:900;letter-spacing:-1px}
 .logo span{color:var(--blue)}
 .navlinks{display:flex;align-items:center;gap:25px}
-.navlinks a{font-size:14px;font-weight:700;color:#475467;transition:.2s}
+.navlinks a{
+ font-size:14px;
+ font-weight:700;
+ color:#475467;
+ transition:.2s
+}
 .navlinks a:hover{color:var(--blue)}
 .nav-actions{display:flex;align-items:center;gap:10px}
-.lang,.menu-btn{border:1px solid var(--border);background:white;border-radius:10px;padding:9px 13px;font-weight:800;color:var(--dark)}
+.lang,.menu-btn{
+ border:1px solid var(--border);
+ background:white;
+ border-radius:10px;
+ padding:9px 13px;
+ font-weight:800;
+ color:var(--dark)
+}
 .menu-btn{display:none}
-.primary{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:white;border:0;border-radius:11px;padding:12px 22px;font-weight:800;transition:.25s;box-shadow:0 8px 20px #2563eb25}
+
+.primary{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ background:var(--blue);
+ color:white;
+ border:0;
+ border-radius:11px;
+ padding:12px 22px;
+ font-weight:800;
+ transition:.25s;
+ box-shadow:0 8px 20px #2563eb25
+}
 .primary:hover{background:#174bc2;transform:translateY(-3px)}
-.secondary{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border:1px solid var(--border);border-radius:11px;background:white;font-weight:800;transition:.2s}
+.secondary{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ padding:11px 20px;
+ border:1px solid var(--border);
+ border-radius:11px;
+ background:white;
+ font-weight:800;
+ transition:.2s
+}
 .secondary:hover{border-color:var(--blue);color:var(--blue)}
-.hero{position:relative;overflow:hidden;padding:105px 0 90px;background:radial-gradient(ellipse at 85% 20%,#dbeafe 0,transparent 38%),radial-gradient(ellipse at 10% 90%,#e0f2fe 0,transparent 35%),#fff}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:55px}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;background:#eff6ff;color:var(--blue);padding:7px 14px;border-radius:30px;font-size:13px;font-weight:800;border:1px solid #dbeafe}
+
+.hero{
+ position:relative;
+ overflow:hidden;
+ padding:105px 0 90px;
+ background:
+ radial-gradient(ellipse at 85% 20%,#dbeafe 0,transparent 38%),
+ radial-gradient(ellipse at 10% 90%,#e0f2fe 0,transparent 35%),
+ #fff
+}
+.hero-grid{
+ display:grid;
+ grid-template-columns:1.1fr .9fr;
+ align-items:center;
+ gap:55px
+}
+.eyebrow{
+ display:inline-flex;
+ align-items:center;
+ gap:9px;
+ background:#eff6ff;
+ color:var(--blue);
+ padding:7px 14px;
+ border-radius:30px;
+ font-size:13px;
+ font-weight:800;
+ border:1px solid #dbeafe
+}
 .dot{width:8px;height:8px;background:#22c55e;border-radius:50%}
-.hero h1{font-size:clamp(38px,5.5vw,66px);line-height:1.25;font-weight:900;margin:23px 0 15px;letter-spacing:-1.5px}
-.gradient{background:linear-gradient(90deg,#2563eb,#0ea5e9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{
+ font-size:clamp(38px,5.5vw,66px);
+ line-height:1.25;
+ font-weight:900;
+ margin:23px 0 15px;
+ letter-spacing:-1.5px
+}
+.gradient{
+ background:linear-gradient(90deg,#2563eb,#0ea5e9);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent
+}
 .hero-desc{font-size:17px;color:var(--muted);max-width:570px}
 .hero-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hero-note{margin-top:27px;color:#98a2b3;font-size:13px}
-.hero-visual{position:relative;min-height:380px;display:grid;place-items:center}
-.visual-card{width:min(100%,420px);padding:18px;background:white;border:1px solid #e6edf7;border-radius:25px;box-shadow:0 30px 80px #1d4ed820;transform:rotate(-3deg);position:relative}
+.hero-visual{
+ position:relative;
+ min-height:380px;
+ display:grid;
+ place-items:center
+}
+.visual-card{
+ width:min(100%,420px);
+ padding:18px;
+ background:white;
+ border:1px solid #e6edf7;
+ border-radius:25px;
+ box-shadow:0 30px 80px #1d4ed820;
+ transform:rotate(-3deg);
+ position:relative
+}
 .browser{border:1px solid var(--border);border-radius:15px;overflow:hidden}
-.browser-top{height:38px;background:#f8fafc;display:flex;align-items:center;gap:5px;padding:0 12px}
+.browser-top{
+ height:38px;
+ background:#f8fafc;
+ display:flex;
+ align-items:center;
+ gap:5px;
+ padding:0 12px
+}
 .browser-top i{width:8px;height:8px;border-radius:50%;background:#cbd5e1}
 .browser-content{padding:23px;background:linear-gradient(140deg,#eff6ff,#fff)}
 .mock-title{font-size:23px;font-weight:900;line-height:1.4}
@@ -62,69 +191,204 @@ button{cursor:pointer}
 .mock-button{width:95px;height:29px;background:var(--blue);border-radius:7px;margin-top:20px}
 .mock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:25px}
 .mock-grid div{height:85px;background:white;border:1px solid #e6edf7;border-radius:10px}
-.float-tag{position:absolute;background:white;padding:12px 16px;border-radius:13px;box-shadow:var(--shadow);font-size:13px;font-weight:800;border:1px solid var(--border)}
+.float-tag{
+ position:absolute;
+ background:white;
+ padding:12px 16px;
+ border-radius:13px;
+ box-shadow:var(--shadow);
+ font-size:13px;
+ font-weight:800;
+ border:1px solid var(--border)
+}
 .tag-one{top:35px;right:-5px}
 .tag-two{bottom:35px;left:-10px}
+
 .section{padding:85px 0}
 .soft{background:var(--soft)}
 .section-head{text-align:center;margin-bottom:42px}
 .kicker{color:var(--blue);font-size:13px;font-weight:900;letter-spacing:1px}
 .section-head h2{font-size:clamp(28px,4vw,40px);font-weight:900;margin:7px 0}
 .section-head p{color:var(--muted);max-width:620px;margin:auto}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
-.about-box{background:white;border:1px solid var(--border);border-radius:20px;padding:30px;box-shadow:var(--shadow)}
+
+.about-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:45px;
+ align-items:center
+}
+.about-box{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:20px;
+ padding:30px;
+ box-shadow:var(--shadow)
+}
 .about-box h3{font-size:25px;margin-bottom:12px}
 .about-box p{color:var(--muted)}
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .stat{background:white;border:1px solid var(--border);padding:20px;border-radius:16px}
 .stat strong{display:block;color:var(--blue);font-size:25px}
 .stat span{color:var(--muted);font-size:13px}
-.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:23px}
-.filter{border:1px solid var(--border);background:white;border-radius:30px;padding:9px 18px;color:#475467;font-weight:800;font-size:13px}
-.filter.active,.filter:hover{background:var(--blue);border-color:var(--blue);color:white}
+
+.filters{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-bottom:23px
+}
+.filter{
+ border:1px solid var(--border);
+ background:white;
+ border-radius:30px;
+ padding:9px 18px;
+ color:#475467;
+ font-weight:800;
+ font-size:13px
+}
+.filter.active,.filter:hover{
+ background:var(--blue);
+ border-color:var(--blue);
+ color:white
+}
 .search-wrap{max-width:430px;margin:0 auto 30px}
-.search{width:100%;border:1px solid var(--border);border-radius:12px;padding:13px 16px;background:white;outline:none}
+.search{
+ width:100%;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:13px 16px;
+ background:white;
+ outline:none
+}
 .search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb15}
+
 .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
-.project{background:white;border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:.3s;box-shadow:0 8px 24px rgba(16,24,40,.035)}
+.project{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:18px;
+ overflow:hidden;
+ transition:.3s;
+ box-shadow:0 8px 24px rgba(16,24,40,.035)
+}
 .project:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
-.project-image{height:205px;position:relative;overflow:hidden;background:#eaf1ff}
-.project-image img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.project-image{
+ height:205px;
+ position:relative;
+ overflow:hidden;
+ background:#eaf1ff
+}
+.project-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:.5s
+}
 .project:hover img{transform:scale(1.06)}
-.project-status{position:absolute;top:13px;right:13px;background:white;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:900}
+.project-status{
+ position:absolute;
+ top:13px;
+ right:13px;
+ background:white;
+ padding:5px 10px;
+ border-radius:20px;
+ font-size:11px;
+ font-weight:900
+}
 .project-info{padding:20px}
 .project-info h3{font-size:19px;margin:7px 0}
 .project-info p{font-size:13px;color:var(--muted);min-height:55px}
 .project-category{font-size:11px;color:var(--blue);font-weight:900}
 .project-actions{display:flex;gap:9px;margin-top:17px}
-.project-actions a{flex:1;text-align:center;padding:9px 10px;border-radius:9px;background:#eff6ff;color:var(--blue);font-size:12px;font-weight:900}
+.project-actions a{
+ flex:1;
+ text-align:center;
+ padding:9px 10px;
+ border-radius:9px;
+ background:#eff6ff;
+ color:var(--blue);
+ font-size:12px;
+ font-weight:900
+}
 .project-actions a:hover{background:var(--blue);color:white}
 .empty{text-align:center;color:var(--muted);padding:30px;display:none}
+
 .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.service{background:white;border:1px solid var(--border);padding:25px;border-radius:17px;transition:.25s}
+.service{
+ background:white;
+ border:1px solid var(--border);
+ padding:25px;
+ border-radius:17px;
+ transition:.25s
+}
 .service:hover{border-color:#93c5fd;transform:translateY(-5px)}
-.service-icon{width:48px;height:48px;display:grid;place-items:center;background:#eff6ff;border-radius:13px;font-size:23px;margin-bottom:15px}
+.service-icon{
+ width:48px;
+ height:48px;
+ display:grid;
+ place-items:center;
+ background:#eff6ff;
+ border-radius:13px;
+ font-size:23px;
+ margin-bottom:15px
+}
 .service h3{font-size:18px;margin-bottom:7px}
 .service p{font-size:13px;color:var(--muted)}
+
 .skills{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
-.skill{background:white;border:1px solid var(--border);padding:11px 19px;border-radius:11px;font-size:14px;font-weight:800}
+.skill{
+ background:white;
+ border:1px solid var(--border);
+ padding:11px 19px;
+ border-radius:11px;
+ font-size:14px;
+ font-weight:800
+}
 .process{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
 .step{background:white;border:1px solid var(--border);padding:22px;border-radius:16px}
 .step b{font-size:26px;color:var(--blue)}
 .step h3{font-size:17px;margin:7px 0}
 .step p{font-size:13px;color:var(--muted)}
-.contact-card{background:linear-gradient(120deg,#1d4ed8,#0ea5e9);border-radius:25px;padding:48px;color:white;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+
+.contact-card{
+ background:linear-gradient(120deg,#1d4ed8,#0ea5e9);
+ border-radius:25px;
+ padding:48px;
+ color:white;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:35px;
+ align-items:center
+}
 .contact-card p{color:#dbeafe}
 .contact-form{display:grid;gap:11px}
-.contact-form input,.contact-form textarea{width:100%;border:1px solid #ffffff55;background:#ffffff15;color:white;padding:12px 14px;border-radius:10px;outline:none}
+.contact-form input,.contact-form textarea{
+ width:100%;
+ border:1px solid #ffffff55;
+ background:#ffffff15;
+ color:white;
+ padding:12px 14px;
+ border-radius:10px;
+ outline:none
+}
 .contact-form input::placeholder,.contact-form textarea::placeholder{color:#dbeafe}
 .contact-form textarea{min-height:100px;resize:vertical}
-.contact-form button{border:0;border-radius:10px;padding:12px;background:white;color:#1d4ed8;font-weight:900}
+.contact-form button{
+ border:0;
+ border-radius:10px;
+ padding:12px;
+ background:white;
+ color:#1d4ed8;
+ font-weight:900
+}
 footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted)}
 .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 .footer-inner strong{color:var(--dark)}
+
 .reveal{opacity:0;transform:translateY(22px);transition:.65s}
 .reveal.show{opacity:1;transform:none}
+
 body.en .hero,body.en .section-head{text-align:left}
 body.en .section-head p{margin:0}
 body.en .section-head{text-align:center}
@@ -132,6 +396,7 @@ body.en .project-status{right:auto;left:13px}
 body.en .tag-one{right:auto;left:-5px}
 body.en .tag-two{left:auto;right:-10px}
 body.en .contact-form{text-align:left}
+
 @media(max-width:900px){
  .hero-grid{grid-template-columns:1fr;gap:25px}
  .hero-visual{min-height:330px}
@@ -142,7 +407,18 @@ body.en .contact-form{text-align:left}
 @media(max-width:650px){
  .nav{min-height:68px}
  .menu-btn{display:block}
- .navlinks{display:none;position:absolute;top:68px;right:0;left:0;background:white;border-bottom:1px solid var(--border);padding:20px;flex-direction:column;gap:16px}
+ .navlinks{
+  display:none;
+  position:absolute;
+  top:68px;
+  right:0;
+  left:0;
+  background:white;
+  border-bottom:1px solid var(--border);
+  padding:20px;
+  flex-direction:column;
+  gap:16px
+ }
  .navlinks.open{display:flex}
  .nav-actions .primary{display:none}
  .hero{padding:65px 0}
@@ -164,9 +440,11 @@ body.en .contact-form{text-align:left}
 </head>
 
 <body>
+
 <header class="topbar">
  <div class="container nav">
   <a class="logo" href="#home">ABDO <span>WEB STUDIO</span></a>
+
   <nav class="navlinks" id="navlinks">
    <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
    <a href="#about" data-ar="من أنا" data-en="About">من أنا</a>
@@ -174,6 +452,7 @@ body.en .contact-form{text-align:left}
    <a href="#services" data-ar="خدماتي" data-en="Services">خدماتي</a>
    <a href="#contact" data-ar="تواصل معي" data-en="Contact">تواصل معي</a>
   </nav>
+
   <div class="nav-actions">
    <button class="lang" id="langBtn">EN</button>
    <a class="primary" href="#contact" data-ar="ابدأ مشروعك" data-en="Start a Project">ابدأ مشروعك</a>
@@ -183,28 +462,43 @@ body.en .contact-form{text-align:left}
 </header>
 
 <main>
+
 <section class="hero" id="home">
  <div class="container hero-grid">
+
   <div class="reveal">
-   <span class="eyebrow"><i class="dot"></i><span data-ar="أهلاً بك في عالمي الرقمي" data-en="Welcome to my digital world">أهلاً بك في عالمي الرقمي</span></span>
+   <span class="eyebrow">
+    <i class="dot"></i>
+    <span data-ar="أهلاً بك في عالمي الرقمي" data-en="Welcome to my digital world">أهلاً بك في عالمي الرقمي</span>
+   </span>
+
    <h1>
     <span data-ar="أصنع تجارب رقمية" data-en="Building Digital">أصنع تجارب رقمية</span><br>
     <span class="gradient" data-ar="تترك انطباعاً" data-en="Experiences">تترك انطباعاً</span>
    </h1>
-   <p class="hero-desc" data-ar="أنا عبدو سعد، مطور ومصمم مواقع إلكترونية. أعمل على تحويل الأفكار إلى مواقع عصرية وسريعة وسهلة الاستخدام." data-en="I'm Abdo Saad, a web designer and developer creating modern, responsive and user-friendly digital experiences.">أنا عبدو سعد، مطور ومصمم مواقع إلكترونية. أعمل على تحويل الأفكار إلى مواقع عصرية وسريعة وسهلة الاستخدام.</p>
+
+   <p class="hero-desc" data-ar="أنا عبدو سعد، مطور ومصمم مواقع إلكترونية. أعمل على تحويل الأفكار إلى مواقع عصرية وسريعة وسهلة الاستخدام." data-en="I'm Abdo Saad, a web designer and developer creating modern, responsive and user-friendly digital experiences.">
+    أنا عبدو سعد، مطور ومصمم مواقع إلكترونية. أعمل على تحويل الأفكار إلى مواقع عصرية وسريعة وسهلة الاستخدام.
+   </p>
+
    <div class="hero-buttons">
     <a href="#projects" class="primary" data-ar="استكشف أعمالي ↙" data-en="Explore My Work ↙">استكشف أعمالي ↙</a>
     <a href="#contact" class="secondary" data-ar="لنتحدث عن مشروعك" data-en="Let's Talk">لنتحدث عن مشروعك</a>
    </div>
-   <div class="hero-note" data-ar="تصميم إبداعي • تطوير ويب • أفكار رقمية" data-en="Creative Design • Web Development • Digital Ideas">تصميم إبداعي • تطوير ويب • أفكار رقمية</div>
+
+   <div class="hero-note" data-ar="تصميم إبداعي • تطوير ويب • أفكار رقمية" data-en="Creative Design • Web Development • Digital Ideas">
+    تصميم إبداعي • تطوير ويب • أفكار رقمية
+   </div>
   </div>
+
   <div class="hero-visual reveal">
    <div class="visual-card">
     <div class="browser">
      <div class="browser-top"><i></i><i></i><i></i></div>
      <div class="browser-content">
       <div class="mock-title">ABDO WEB<br><span class="gradient">STUDIO.</span></div>
-      <div class="mock-line"></div><div class="mock-line short"></div>
+      <div class="mock-line"></div>
+      <div class="mock-line short"></div>
       <div class="mock-button"></div>
       <div class="mock-grid"><div></div><div></div><div></div></div>
      </div>
@@ -213,21 +507,29 @@ body.en .contact-form{text-align:left}
    <div class="float-tag tag-one">✦ Creative Developer</div>
    <div class="float-tag tag-two">⌘ Digital Creator</div>
   </div>
+
  </div>
 </section>
 
 <section class="section" id="about">
  <div class="container">
+
   <div class="section-head reveal">
    <span class="kicker" data-ar="تعرف عليّ" data-en="ABOUT ME">تعرف عليّ</span>
    <h2 data-ar="من الفكرة إلى تجربة رقمية" data-en="From Idea to Digital Experience">من الفكرة إلى تجربة رقمية</h2>
-   <p data-ar="أؤمن أن الموقع الجيد يجمع بين الشكل الجميل وسهولة الاستخدام." data-en="I believe a great website combines beautiful design with a smooth user experience.">أؤمن أن الموقع الجيد يجمع بين الشكل الجميل وسهولة الاستخدام.</p>
+   <p data-ar="أؤمن أن الموقع الجيد يجمع بين الشكل الجميل وسهولة الاستخدام." data-en="I believe a great website combines beautiful design with a smooth user experience.">
+    أؤمن أن الموقع الجيد يجمع بين الشكل الجميل وسهولة الاستخدام.
+   </p>
   </div>
+
   <div class="about-grid">
    <div class="about-box reveal">
     <h3 data-ar="أنا عبدو سعد 👋" data-en="I'm Abdo Saad 👋">أنا عبدو سعد 👋</h3>
-    <p data-ar="مهتم بالبرمجة وتصميم وتطوير المواقع. أتعلم باستمرار وأعمل على بناء مشاريع رقمية تساعد أصحاب الأفكار على تقديم أعمالهم عبر الإنترنت بصورة مميزة. هذا الموقع هو معرض لأعمالي وتطوري." data-en="I'm passionate about programming and web development. I keep learning and building digital projects that help people present their ideas online. This website showcases my projects and progress.">مهتم بالبرمجة وتصميم وتطوير المواقع. أتعلم باستمرار وأعمل على بناء مشاريع رقمية تساعد أصحاب الأفكار على تقديم أعمالهم عبر الإنترنت بصورة مميزة. هذا الموقع هو معرض لأعمالي وتطوري.</p>
+    <p data-ar="مهتم بالبرمجة وتصميم وتطوير المواقع. أتعلم باستمرار وأعمل على بناء مشاريع رقمية تساعد أصحاب الأفكار على تقديم أعمالهم عبر الإنترنت بصورة مميزة. هذا الموقع هو معرض لأعمالي وتطوري." data-en="I'm passionate about programming and web development. I keep learning and building digital projects that help people present their ideas online. This website showcases my projects and progress.">
+     مهتم بالبرمجة وتصميم وتطوير المواقع. أتعلم باستمرار وأعمل على بناء مشاريع رقمية تساعد أصحاب الأفكار على تقديم أعمالهم عبر الإنترنت بصورة مميزة. هذا الموقع هو معرض لأعمالي وتطوري.
+    </p>
    </div>
+
    <div class="stat-grid reveal">
     <div class="stat"><strong>Web</strong><span data-ar="تصميم وتطوير المواقع" data-en="Web Design & Development">تصميم وتطوير المواقع</span></div>
     <div class="stat"><strong>UI/UX</strong><span data-ar="تجربة المستخدم والواجهات" data-en="User Interface & Experience">تجربة المستخدم والواجهات</span></div>
@@ -235,15 +537,19 @@ body.en .contact-form{text-align:left}
     <div class="stat"><strong>Learning</strong><span data-ar="تعلم وتطوير مستمر" data-en="Continuous Learning">تعلم وتطوير مستمر</span></div>
    </div>
   </div>
+
  </div>
 </section>
 
 <section class="section soft" id="projects">
  <div class="container">
+
   <div class="section-head reveal">
    <span class="kicker" data-ar="معرض الأعمال" data-en="MY PORTFOLIO">معرض الأعمال</span>
    <h2 data-ar="مشاريع أفتخر بعرضها" data-en="Selected Projects">مشاريع أفتخر بعرضها</h2>
-   <p data-ar="تصفح النماذج والمشاريع التي أعمل عليها. اضغط على عرض المشروع لتجربته." data-en="Explore my demos and projects. Click View Project to try them.">تصفح النماذج والمشاريع التي أعمل عليها. اضغط على عرض المشروع لتجربته.</p>
+   <p data-ar="تصفح النماذج والمشاريع التي أعمل عليها. اضغط على عرض المشروع لتجربته." data-en="Explore my demos and projects. Click View Project to try them.">
+    تصفح النماذج والمشاريع التي أعمل عليها. اضغط على عرض المشروع لتجربته.
+   </p>
   </div>
 
   <div class="filters reveal" id="filters">
@@ -260,20 +566,6 @@ body.en .contact-form{text-align:left}
 
   <div class="projects" id="projectList">
 
-   <!-- TASTY RESTAURANT -->
-   <article class="project reveal" data-category="restaurant" data-name="tasty restaurant مطعم">
-    <div class="project-image">
-     <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900" alt="Restaurant website" loading="lazy">
-     <span class="project-status" data-ar="نموذج تجريبي" data-en="Demo Project">نموذج تجريبي</span>
-    </div>
-    <div class="project-info">
-     <span class="project-category" data-ar="مطاعم • Restaurant" data-en="Restaurant • Food">مطاعم • Restaurant</span>
-     <h3>TASTY Restaurant</h3>
-     <p data-ar="نموذج موقع مطعم بقائمة طعام وتصنيفات وسلة طلبات وإرسال الطلب عبر واتساب." data-en="A restaurant website demo featuring a menu, categories, shopping cart and WhatsApp ordering.">نموذج موقع مطعم بقائمة طعام وتصنيفات وسلة طلبات وإرسال الطلب عبر واتساب.</p>
-     <div class="project-actions"><a href="restaurant.html" target="_blank" rel="noopener" data-ar="عرض المشروع ↗" data-en="View Project ↗">عرض المشروع ↗</a></div>
-    </div>
-   </article>
-
    <!-- ABDO FOOD -->
    <article class="project reveal" data-category="restaurant" data-name="abdo food مطعم اكل مشروبات">
     <div class="project-image">
@@ -283,8 +575,12 @@ body.en .contact-form{text-align:left}
     <div class="project-info">
      <span class="project-category" data-ar="مطاعم • قائمة طعام" data-en="Restaurant • Food Menu">مطاعم • قائمة طعام</span>
      <h3>ABDO FOOD</h3>
-     <p data-ar="موقع مطعم تجريبي يضم قائمة أكلات ومشروبات وحلويات، بحثاً وتصنيفات وسلة طلبات تفاعلية." data-en="A restaurant demo with food, drinks and desserts, search, categories and an interactive order cart.">موقع مطعم تجريبي يضم قائمة أكلات ومشروبات وحلويات، بحثاً وتصنيفات وسلة طلبات تفاعلية.</p>
-     <div class="project-actions"><a href="food.html" target="_blank" rel="noopener" data-ar="زيارة المطعم ↗" data-en="Visit Restaurant ↗">زيارة المطعم ↗</a></div>
+     <p data-ar="موقع مطعم تجريبي يضم قائمة أكلات ومشروبات وحلويات، بحثاً وتصنيفات وسلة طلبات تفاعلية." data-en="A restaurant demo with food, drinks and desserts, search, categories and an interactive order cart.">
+      موقع مطعم تجريبي يضم قائمة أكلات ومشروبات وحلويات، بحثاً وتصنيفات وسلة طلبات تفاعلية.
+     </p>
+     <div class="project-actions">
+      <a href="food.html" target="_blank" rel="noopener" data-ar="زيارة المطعم ↗" data-en="Visit Restaurant ↗">زيارة المطعم ↗</a>
+     </div>
     </div>
    </article>
 
@@ -297,8 +593,12 @@ body.en .contact-form{text-align:left}
     <div class="project-info">
      <span class="project-category" data-ar="تصميم ويب • Portfolio" data-en="Web Design • Portfolio">تصميم ويب • Portfolio</span>
      <h3>ABDO WEB STUDIO</h3>
-     <p data-ar="معرض أعمالي الشخصي لعرض المشاريع والخدمات ومشاركة رحلتي في تطوير الويب." data-en="My personal portfolio to showcase projects, services and my web development journey.">معرض أعمالي الشخصي لعرض المشاريع والخدمات ومشاركة رحلتي في تطوير الويب.</p>
-     <div class="project-actions"><a href="#home" data-ar="أنت هنا الآن" data-en="Current Page">أنت هنا الآن</a></div>
+     <p data-ar="معرض أعمالي الشخصي لعرض المشاريع والخدمات ومشاركة رحلتي في تطوير الويب." data-en="My personal portfolio to showcase projects, services and my web development journey.">
+      معرض أعمالي الشخصي لعرض المشاريع والخدمات ومشاركة رحلتي في تطوير الويب.
+     </p>
+     <div class="project-actions">
+      <a href="#home" data-ar="أنت هنا الآن" data-en="Current Page">أنت هنا الآن</a>
+     </div>
     </div>
    </article>
 
@@ -311,8 +611,12 @@ body.en .contact-form{text-align:left}
     <div class="project-info">
      <span class="project-category" data-ar="متجر إلكتروني • E-commerce" data-en="Online Store • E-commerce">متجر إلكتروني • E-commerce</span>
      <h3>ABDO STORE</h3>
-     <p data-ar="متجر إلكتروني تجريبي لعرض المنتجات والبحث والتصنيفات وسلة مشتريات تفاعلية." data-en="An online store demo with product listings, search, categories and an interactive shopping cart.">متجر إلكتروني تجريبي لعرض المنتجات والبحث والتصنيفات وسلة مشتريات تفاعلية.</p>
-     <div class="project-actions"><a href="store.html" target="_blank" rel="noopener" data-ar="زيارة المتجر ↗" data-en="Visit Store ↗">زيارة المتجر ↗</a></div>
+     <p data-ar="متجر إلكتروني تجريبي لعرض المنتجات والبحث والتصنيفات وسلة مشتريات تفاعلية." data-en="An online store demo with product listings, search, categories and an interactive shopping cart.">
+      متجر إلكتروني تجريبي لعرض المنتجات والبحث والتصنيفات وسلة مشتريات تفاعلية.
+     </p>
+     <div class="project-actions">
+      <a href="store.html" target="_blank" rel="noopener" data-ar="زيارة المتجر ↗" data-en="Visit Store ↗">زيارة المتجر ↗</a>
+     </div>
     </div>
    </article>
 
@@ -325,12 +629,16 @@ body.en .contact-form{text-align:left}
     <div class="project-info">
      <span class="project-category" data-ar="مشروع جديد" data-en="New Project">مشروع جديد</span>
      <h3 data-ar="مشروع قادم" data-en="Upcoming Project">مشروع قادم</h3>
-     <p data-ar="سيتم إضافة مشروعي القادم هنا مع صورة ورابط مباشر بعد الانتهاء منه." data-en="My next project will appear here with a preview image and a live link when ready.">سيتم إضافة مشروعي القادم هنا مع صورة ورابط مباشر بعد الانتهاء منه.</p>
-     <div class="project-actions"><a href="#contact" data-ar="تابع جديدي" data-en="Stay Tuned">تابع جديدي</a></div>
+     <p data-ar="سيتم إضافة مشروعي القادم هنا مع صورة ورابط مباشر بعد الانتهاء منه." data-en="My next project will appear here with a preview image and a live link when ready.">
+      سيتم إضافة مشروعي القادم هنا مع صورة ورابط مباشر بعد الانتهاء منه.
+     </p>
+     <div class="project-actions">
+      <a href="#contact" data-ar="تابع جديدي" data-en="Stay Tuned">تابع جديدي</a>
+     </div>
     </div>
    </article>
 
-   <!-- INSPIRATION: EXTERNAL WEBSITES -->
+   <!-- JOE'S PIZZA: EXTERNAL WEBSITE -->
    <article class="project reveal" data-category="inspiration" data-name="joes pizza external inspiration">
     <div class="project-image">
      <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=900" alt="Pizza website inspiration" loading="lazy">
@@ -339,11 +647,16 @@ body.en .contact-form{text-align:left}
     <div class="project-info">
      <span class="project-category" data-ar="إلهام • مطاعم" data-en="Inspiration • Restaurant">إلهام • مطاعم</span>
      <h3>Joe's Pizza</h3>
-     <p data-ar="موقع مطعم حقيقي للاطلاع على طريقة عرض قوائم الطعام وتصميم مواقع المطاعم. ليس من تنفيذي." data-en="An external restaurant website for design inspiration. Not created by me.">موقع مطعم حقيقي للاطلاع على طريقة عرض قوائم الطعام وتصميم مواقع المطاعم. ليس من تنفيذي.</p>
-     <div class="project-actions"><a href="https://www.joespizzanyc.com/" target="_blank" rel="noopener noreferrer" data-ar="زيارة الموقع ↗" data-en="Visit Website ↗">زيارة الموقع ↗</a></div>
+     <p data-ar="موقع مطعم حقيقي للاطلاع على طريقة عرض قوائم الطعام وتصميم مواقع المطاعم. ليس من تنفيذي." data-en="An external restaurant website for design inspiration. Not created by me.">
+      موقع مطعم حقيقي للاطلاع على طريقة عرض قوائم الطعام وتصميم مواقع المطاعم. ليس من تنفيذي.
+     </p>
+     <div class="project-actions">
+      <a href="https://www.joespizzanyc.com/" target="_blank" rel="noopener noreferrer" data-ar="زيارة الموقع ↗" data-en="Visit Website ↗">زيارة الموقع ↗</a>
+     </div>
     </div>
    </article>
 
+   <!-- LEVAIN BAKERY: EXTERNAL WEBSITE -->
    <article class="project reveal" data-category="inspiration" data-name="levain bakery external inspiration">
     <div class="project-image">
      <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=900" alt="Bakery website inspiration" loading="lazy">
@@ -352,73 +665,109 @@ body.en .contact-form{text-align:left}
     <div class="project-info">
      <span class="project-category" data-ar="إلهام • مخبوزات" data-en="Inspiration • Bakery">إلهام • مخبوزات</span>
      <h3>Levain Bakery</h3>
-     <p data-ar="موقع مخبوزات للاطلاع على عرض المنتجات والصور وتجربة المستخدم. ليس من تنفيذي." data-en="An external bakery website for product presentation and UX inspiration. Not created by me.">موقع مخبوزات للاطلاع على عرض المنتجات والصور وتجربة المستخدم. ليس من تنفيذي.</p>
-     <div class="project-actions"><a href="https://levainbakery.com/" target="_blank" rel="noopener noreferrer" data-ar="زيارة الموقع ↗" data-en="Visit Website ↗">زيارة الموقع ↗</a></div>
+     <p data-ar="موقع مخبوزات للاطلاع على عرض المنتجات والصور وتجربة المستخدم. ليس من تنفيذي." data-en="An external bakery website for product presentation and UX inspiration. Not created by me.">
+      موقع مخبوزات للاطلاع على عرض المنتجات والصور وتجربة المستخدم. ليس من تنفيذي.
+     </p>
+     <div class="project-actions">
+      <a href="https://levainbakery.com/" target="_blank" rel="noopener noreferrer" data-ar="زيارة الموقع ↗" data-en="Visit Website ↗">زيارة الموقع ↗</a>
+     </div>
     </div>
    </article>
 
   </div>
-  <div class="empty" id="emptyMessage" data-ar="لا توجد مشاريع مطابقة لبحثك." data-en="No matching projects found.">لا توجد مشاريع مطابقة لبحثك.</div>
+
+  <div class="empty" id="emptyMessage" data-ar="لا توجد مشاريع مطابقة لبحثك." data-en="No matching projects found.">
+   لا توجد مشاريع مطابقة لبحثك.
+  </div>
+
  </div>
 </section>
 
 <section class="section" id="services">
  <div class="container">
+
   <div class="section-head reveal">
    <span class="kicker" data-ar="ماذا أقدم؟" data-en="WHAT I DO">ماذا أقدم؟</span>
    <h2 data-ar="خدمات رقمية متنوعة" data-en="Digital Services">خدمات رقمية متنوعة</h2>
-   <p data-ar="مجالات أعمل على تطوير مهاراتي ومشاريعي فيها." data-en="Areas where I build projects and continue developing my skills.">مجالات أعمل على تطوير مهاراتي ومشاريعي فيها.</p>
+   <p data-ar="مجالات أعمل على تطوير مهاراتي ومشاريعي فيها." data-en="Areas where I build projects and continue developing my skills.">
+    مجالات أعمل على تطوير مهاراتي ومشاريعي فيها.
+   </p>
   </div>
+
   <div class="services">
    <div class="service reveal"><div class="service-icon">🌐</div><h3 data-ar="تصميم المواقع" data-en="Website Design">تصميم المواقع</h3><p data-ar="تصميم صفحات عصرية ومتجاوبة مع الموبايل والكمبيوتر." data-en="Modern responsive websites for mobile and desktop.">تصميم صفحات عصرية ومتجاوبة مع الموبايل والكمبيوتر.</p></div>
+
    <div class="service reveal"><div class="service-icon">🛒</div><h3 data-ar="المتاجر الإلكترونية" data-en="Online Stores">المتاجر الإلكترونية</h3><p data-ar="واجهات متاجر لعرض المنتجات وتسهيل تجربة التسوق." data-en="Storefronts for showcasing products and improving shopping experiences.">واجهات متاجر لعرض المنتجات وتسهيل تجربة التسوق.</p></div>
+
    <div class="service reveal"><div class="service-icon">🍔</div><h3 data-ar="مواقع المطاعم" data-en="Restaurant Websites">مواقع المطاعم</h3><p data-ar="قوائم طعام رقمية وصفحات طلبات للمطاعم والكافيهات." data-en="Digital menus and ordering pages for restaurants and cafes.">قوائم طعام رقمية وصفحات طلبات للمطاعم والكافيهات.</p></div>
+
    <div class="service reveal"><div class="service-icon">🏢</div><h3 data-ar="مواقع الشركات" data-en="Business Websites">مواقع الشركات</h3><p data-ar="مواقع تعريفية لعرض الخدمات والمعلومات وطرق التواصل." data-en="Business websites to present services and contact information.">مواقع تعريفية لعرض الخدمات والمعلومات وطرق التواصل.</p></div>
+
    <div class="service reveal"><div class="service-icon">⚡</div><h3 data-ar="أدوات الويب" data-en="Web Tools">أدوات الويب</h3><p data-ar="أفكار وأدوات تفاعلية تعمل مباشرة من المتصفح." data-en="Interactive tools and useful browser-based experiences.">أفكار وأدوات تفاعلية تعمل مباشرة من المتصفح.</p></div>
+
    <div class="service reveal"><div class="service-icon">🤖</div><h3 data-ar="مشاريع الذكاء الاصطناعي" data-en="AI Projects">مشاريع الذكاء الاصطناعي</h3><p data-ar="تجارب ومشاريع رقمية مرتبطة بتقنيات الذكاء الاصطناعي." data-en="Digital experiments and projects involving AI technologies.">تجارب ومشاريع رقمية مرتبطة بتقنيات الذكاء الاصطناعي.</p></div>
   </div>
+
  </div>
 </section>
 
 <section class="section soft" id="skills">
  <div class="container">
+
   <div class="section-head reveal">
    <span class="kicker" data-ar="التقنيات" data-en="TECHNOLOGIES">التقنيات</span>
    <h2 data-ar="الأدوات التي أتعلم وأعمل بها" data-en="Tools & Technologies">الأدوات التي أتعلم وأعمل بها</h2>
-   <p data-ar="أضيف هنا التقنيات التي أستخدمها فعلياً في مشاريعي." data-en="Technologies I use and practice in my projects.">أضيف هنا التقنيات التي أستخدمها فعلياً في مشاريعي.</p>
+   <p data-ar="أضيف هنا التقنيات التي أستخدمها فعلياً في مشاريعي." data-en="Technologies I use and practice in my projects.">
+    أضيف هنا التقنيات التي أستخدمها فعلياً في مشاريعي.
+   </p>
   </div>
+
   <div class="skills reveal">
-   <span class="skill">HTML5</span><span class="skill">CSS3</span>
-   <span class="skill">JavaScript</span><span class="skill">Python</span>
-   <span class="skill">GitHub</span><span class="skill">Responsive Design</span>
+   <span class="skill">HTML5</span>
+   <span class="skill">CSS3</span>
+   <span class="skill">JavaScript</span>
+   <span class="skill">Python</span>
+   <span class="skill">GitHub</span>
+   <span class="skill">Responsive Design</span>
    <span class="skill">Web UI</span>
   </div>
+
  </div>
 </section>
 
 <section class="section" id="process">
  <div class="container">
+
   <div class="section-head reveal">
    <span class="kicker" data-ar="طريقة العمل" data-en="MY PROCESS">طريقة العمل</span>
    <h2 data-ar="كيف تتحول الفكرة إلى موقع؟" data-en="How Does an Idea Become a Website?">كيف تتحول الفكرة إلى موقع؟</h2>
   </div>
+
   <div class="process">
    <div class="step reveal"><b>01</b><h3 data-ar="فهم الفكرة" data-en="Understand">فهم الفكرة</h3><p data-ar="معرفة هدف الموقع وما يحتاجه صاحبه." data-en="Understand the goal and requirements.">معرفة هدف الموقع وما يحتاجه صاحبه.</p></div>
+
    <div class="step reveal"><b>02</b><h3 data-ar="التصميم" data-en="Design">التصميم</h3><p data-ar="اختيار الشكل والألوان وتنظيم الصفحات." data-en="Plan the look, colors and layout.">اختيار الشكل والألوان وتنظيم الصفحات.</p></div>
+
    <div class="step reveal"><b>03</b><h3 data-ar="التطوير" data-en="Development">التطوير</h3><p data-ar="تحويل التصميم إلى موقع تفاعلي." data-en="Turn the design into a working website.">تحويل التصميم إلى موقع تفاعلي.</p></div>
+
    <div class="step reveal"><b>04</b><h3 data-ar="المراجعة" data-en="Review">المراجعة</h3><p data-ar="مراجعة الصفحات وتجربة الموقع قبل التسليم." data-en="Review and test the website before delivery.">مراجعة الصفحات وتجربة الموقع قبل التسليم.</p></div>
   </div>
+
  </div>
 </section>
 
 <section class="section" id="contact">
  <div class="container">
+
   <div class="contact-card reveal">
    <div>
     <span class="kicker" style="color:#bfdbfe" data-ar="لديك فكرة؟" data-en="HAVE AN IDEA?">لديك فكرة؟</span>
     <h2 style="font-size:34px;margin:10px 0" data-ar="دعنا نصنع شيئاً مميزاً" data-en="Let's Build Something Great">دعنا نصنع شيئاً مميزاً</h2>
-    <p data-ar="اكتب تفاصيل فكرتك وسأساعدك في مناقشة الخطوات المناسبة لتنفيذها." data-en="Tell me about your idea and let's discuss the right next steps.">اكتب تفاصيل فكرتك وسأساعدك في مناقشة الخطوات المناسبة لتنفيذها.</p>
+    <p data-ar="اكتب تفاصيل فكرتك وسأساعدك في مناقشة الخطوات المناسبة لتنفيذها." data-en="Tell me about your idea and let's discuss the right next steps.">
+     اكتب تفاصيل فكرتك وسأساعدك في مناقشة الخطوات المناسبة لتنفيذها.
+    </p>
    </div>
+
    <form class="contact-form" id="contactForm">
     <input id="clientName" required maxlength="70" placeholder="اسمك" data-placeholder-ar="اسمك" data-placeholder-en="Your name">
     <input id="clientType" required maxlength="100" placeholder="نوع الموقع الذي تريده" data-placeholder-ar="نوع الموقع الذي تريده" data-placeholder-en="What kind of website do you need?">
@@ -426,14 +775,18 @@ body.en .contact-form{text-align:left}
     <button type="submit" data-ar="إرسال الطلب عبر واتساب ↗" data-en="Send via WhatsApp ↗">إرسال الطلب عبر واتساب ↗</button>
    </form>
   </div>
+
  </div>
 </section>
+
 </main>
 
 <footer>
  <div class="container footer-inner">
   <strong>ABDO WEB STUDIO</strong>
-  <span data-ar="صُنع بشغف بواسطة عبدو سعد © 2026" data-en="Created with passion by Abdo Saad © 2026">صُنع بشغف بواسطة عبدو سعد © 2026</span>
+  <span data-ar="صُنع بشغف بواسطة عبدو سعد © 2026" data-en="Created with passion by Abdo Saad © 2026">
+   صُنع بشغف بواسطة عبدو سعد © 2026
+  </span>
  </div>
 </footer>
 
@@ -449,6 +802,7 @@ const navlinks = document.getElementById("navlinks");
 
 function setLanguage(lang){
  currentLanguage = lang;
+
  document.documentElement.lang = lang;
  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
  document.body.classList.toggle("en",lang === "en");
@@ -462,6 +816,7 @@ function setLanguage(lang){
  });
 
  langBtn.textContent = lang === "ar" ? "EN" : "عربي";
+
  updateFilters();
  filterProjects();
 }
@@ -475,7 +830,9 @@ menuBtn.addEventListener("click",()=>{
 });
 
 navlinks.querySelectorAll("a").forEach(a=>{
- a.addEventListener("click",()=>navlinks.classList.remove("open"));
+ a.addEventListener("click",()=>{
+  navlinks.classList.remove("open");
+ });
 });
 
 function updateFilters(){
@@ -506,9 +863,11 @@ function filterProjects(){
 
   const categoryMatch = currentFilter === "all" || category === currentFilter;
   const searchMatch = !search || (name+" "+title+" "+description).includes(search);
+
   const visible = categoryMatch && searchMatch;
 
   card.style.display = visible ? "" : "none";
+
   if(visible) count++;
  });
 
@@ -533,7 +892,10 @@ document.getElementById("contactForm").addEventListener("submit",function(e){
   ? `مرحباً عبدو، أريد الاستفسار عن مشروع جديد.\nالاسم: ${name}\nنوع الموقع: ${type}\nالتفاصيل: ${message}`
   : `Hello Abdo, I want to discuss a new project.\nName: ${name}\nWebsite type: ${type}\nDetails: ${message}`;
 
- window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,"_blank");
+ window.open(
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
+  "_blank"
+ );
 });
 
 const observer = new IntersectionObserver(entries=>{
@@ -545,9 +907,12 @@ const observer = new IntersectionObserver(entries=>{
  });
 },{threshold:.12});
 
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+document.querySelectorAll(".reveal").forEach(el=>{
+ observer.observe(el);
+});
 
 setLanguage("ar");
 </script>
+
 </body>
 </html>
