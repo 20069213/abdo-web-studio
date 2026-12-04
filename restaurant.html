@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17100c">
+<title>TASTY | المطعم</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#17100c;
+--card:#281a12;
+--orange:#ff922e;
+--text:#fff;
+--muted:#c6b6a8;
+}
+body{
+font-family:Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.8;
+}
+html{scroll-behavior:smooth}
+.container{width:92%;max-width:1200px;margin:auto}
+header{
+background:#21150f;
+position:sticky;top:0;z-index:100;
+border-bottom:1px solid #493020;
+}
+nav{
+min-height:72px;display:flex;
+justify-content:space-between;align-items:center;
+gap:15px;
+}
+.logo{font-size:25px;font-weight:bold;color:var(--orange)}
+nav ul{display:flex;list-style:none;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none}
+nav a:hover{color:var(--orange)}
+.hero{
+min-height:440px;display:grid;place-items:center;
+text-align:center;padding:65px 15px;
+background:linear-gradient(90deg,#170e09e8,#170e09b8),
+url("https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1400") center/cover;
+}
+.hero h1{font-size:clamp(38px,7vw,65px);line-height:1.4}
+.hero h1 span{color:var(--orange)}
+.hero p{color:#eee;margin:15px 0 25px}
+.btn{
+background:var(--orange);color:#21150f;
+border:0;padding:12px 23px;border-radius:9px;
+font-weight:bold;cursor:pointer;font-size:15px;
+text-decoration:none;display:inline-block;
+}
+.btn:hover{background:#ffbd78}
+section{padding:65px 0}
+.title{text-align:center;margin-bottom:30px}
+.title h2{color:var(--orange);font-size:32px}
+.title p{color:var(--muted)}
+.search{
+width:100%;padding:15px;background:#281a12;
+border:1px solid #59402d;border-radius:10px;
+color:white;font-size:16px;margin-bottom:20px;
+}
+.categories{
+display:flex;gap:10px;overflow-x:auto;
+padding:5px 0 18px;margin-bottom:15px;
+}
+.filter-btn{
+white-space:nowrap;background:#302017;
+border:1px solid #60432c;color:white;
+padding:10px 18px;border-radius:30px;cursor:pointer;
+}
+.filter-btn.active,.filter-btn:hover{
+background:var(--orange);color:#21150f;
+}
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+.food-card{
+background:var(--card);border:1px solid #493020;
+border-radius:14px;overflow:hidden;
+transition:.25s;
+}
+.food-card:hover{transform:translateY(-5px);border-color:var(--orange)}
+.food-card img{
+width:100%;height:165px;object-fit:cover;
+background:#38271c;
+}
+.food-info{padding:16px}
+.food-info h3{color:#ffb15d;font-size:19px}
+.food-info p{color:var(--muted);font-size:13px;min-height:45px}
+.price{font-size:20px;color:var(--orange);font-weight:bold;margin:8px 0}
+.food-info button{width:100%}
+.cart{
+max-width:750px;margin:35px auto 0;
+background:var(--card);padding:23px;
+border:1px solid #59402d;border-radius:15px;
+}
+.cart h3{color:var(--orange);margin-bottom:15px}
+.cart-item{
+display:flex;justify-content:space-between;
+align-items:center;gap:8px;
+border-bottom:1px solid #493020;padding:12px 0;
+}
+.quantity{display:flex;align-items:center;gap:9px}
+.quantity button{
+background:#493020;color:white;border:0;
+width:27px;height:27px;border-radius:6px;cursor:pointer;
+}
+.remove{background:none;border:0;color:#ff7777;cursor:pointer}
+.total{font-size:23px;color:var(--orange);margin:18px 0}
+.customer input,.customer textarea{
+width:100%;padding:13px;margin:8px 0;
+background:#17100c;border:1px solid #59402d;
+border-radius:8px;color:white;font-size:15px;
+}
+.customer textarea{height:85px}
+.about{background:#21150f;text-align:center}
+.about p{max-width:700px;margin:auto;color:var(--muted)}
+footer{text-align:center;background:#0e0906;padding:25px;color:var(--muted)}
+footer span{color:var(--orange)}
+.empty{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:650px){
+nav{flex-direction:column;padding:12px}
+nav ul{justify-content:center;gap:12px;font-size:13px}
+section{padding:45px 0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<nav>
+<div class="logo">🍔 TASTY</div>
+<ul>
+<li><a href="#home">الرئيسية</a></li>
+<li><a href="#menu">المنيو</a></li>
+<li><a href="#cart">السلة</a></li>
+<li><a href="#about">عن المطعم</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div>
+<h1>أهلاً بك في <span>TASTY</span></h1>
+<p>كل اللي نفسك فيه من أكل ومشروبات في مكان واحد ❤️</p>
+<a href="#menu" class="btn">اكتشف المنيو 🍽️</a>
+</div>
+</section>
+
+<section id="menu">
+<div class="container">
+
+<div class="title">
+<h2>قائمة الطعام الكاملة</h2>
+<p>اختار من مجموعة متنوعة من الأكلات والمشروبات</p>
+</div>
+
+<input id="search" class="search"
+placeholder="🔍 ابحث عن أكلة أو مشروب..."
+oninput="renderMenu()">
+
+<div class="categories" id="categories"></div>
+
+<div class="menu-grid" id="menuGrid"></div>
+
+<div class="cart" id="cart">
+<h3>🛒 سلة المشتريات</h3>
+<div id="cartItems">
+<p class="empty">السلة فارغة حالياً</p>
+</div>
+<div class="total">
+الإجمالي: <span id="total">0</span> جنيه
+</div>
+
+<div class="customer">
+<h3>بيانات الطلب</h3>
+<input id="customerName" placeholder="اسم العميل">
+<input id="customerPhone" type="tel" placeholder="رقم الهاتف">
+<textarea id="customerAddress" placeholder="العنوان أو تفاصيل الاستلام"></textarea>
+<textarea id="notes" placeholder="ملاحظات إضافية (اختياري)"></textarea>
+</div>
+
+<button class="btn" style="width:100%" onclick="checkout()">
+تأكيد الطلب عبر واتساب
+</button>
+</div>
+
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="container">
+<div class="title"><h2>عن TASTY</h2></div>
+<p>
+TASTY نموذج تجريبي لمطعم يقدم تشكيلة متنوعة من
+الوجبات والمشروبات. يمكنك تصفح المنيو واختيار
+الأصناف وإرسال طلبك بسهولة.
+</p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 <span>TASTY RESTAURANT</span></p>
+<p>نموذج تجريبي من ABDO WEB STUDIO 💻</p>
+</footer>
+
+<script>
+
+// ضع رقم واتساب المطعم بصيغة دولية بدون +
+const RESTAURANT_NUMBER = "201XXXXXXXXX";
+
+// صور توضيحية للأصناف
+const photos = {
+burger:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600",
+pizza:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600",
+chicken:"https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=600",
+grill:"https://images.unsplash.com/photo-1544025162-d76694265947?w=600",
+pasta:"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600",
+fries:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600",
+salad:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600",
+dessert:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600",
+juice:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600",
+coffee:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600",
+shake:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600",
+drink:"https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=600"
+};
+
+// جميع أصناف المنيو وأسعارها التجريبية
+const products = [
+
+ // البرجر
+{id:1,name:"بيف برجر",category:"burger",price:150,desc:"برجر لحم مع الجبن والخضروات"},
+{id:2,name:"تشيز برجر",category:"burger",price:175,desc:"برجر لحم وجبنة وصوص"},
+{id:3,name:"دبل برجر",category:"burger",price:220,desc:"قطعتان لحم مع الجبنة"},
+{id:4,name:"تشيكن برجر",category:"burger",price:135,desc:"دجاج مقرمش وخضروات"},
+{id:5,name:"مشروم برجر",category:"burger",price:190,desc:"برجر مع صوص المشروم"},
+{id:6,name:"سبايسي برجر",category:"burger",price:180,desc:"برجر بصوص حار"},
+
+ // البيتزا
+{id:7,name:"بيتزا مارجريتا",category:"pizza",price:180,desc:"جبنة موزاريلا وصلصة طماطم"},
+{id:8,name:"بيتزا خضروات",category:"pizza",price:190,desc:"خضروات طازجة وجبنة"},
+{id:9,name:"بيتزا فراخ",category:"pizza",price:220,desc:"قطع فراخ وجبنة"},
+{id:10,name:"بيتزا بيبروني",category:"pizza",price:240,desc:"جبنة وبيبروني"},
+{id:11,name:"بيتزا ميكس جبن",category:"pizza",price:230,desc:"تشكيلة من الأجبان"},
+{id:12,name:"بيتزا سوبريم",category:"pizza",price:260,desc:"تشكيلة متنوعة من الإضافات"},
+
+ // الفراخ
+{id:13,name:"وجبة كريسبي",category:"chicken",price:180,desc:"دجاج مقرمش مع البطاطس"},
+{id:14,name:"فراخ مشوية",category:"chicken",price:210,desc:"وجبة دجاج مشوي"},
+{id:15,name:"ستربس فراخ",category:"chicken",price:160,desc:"قطع دجاج مقرمشة"},
+{id:16,name:"بانيه",category:"chicken",price:150,desc:"شرائح دجاج مقلية"},
+{id:17,name:"شاورما فراخ",category:"chicken",price:140,desc:"شاورما مع الصوص"},
+{id:18,name:"وجبة دجاج",category:"chicken",price:200,desc:"وجبة دجاج مع إضافات"},
+
+ // المشويات
+{id:19,name:"كفتة مشوية",category:"grill",price:220,desc:"كفتة مع السلطات"},
+{id:20,name:"كباب مشوي",category:"grill",price:280,desc:"قطع لحم مشوية"},
+{id:21,name:"شيش طاووق",category:"grill",price:230,desc:"قطع دجاج مشوية"},
+{id:22,name:"مشكل مشويات",category:"grill",price:350,desc:"تشكيلة من المشويات"},
+{id:23,name:"كبدة مشوية",category:"grill",price:180,desc:"كبدة بتتبيلة خاصة"},
+
+ // المكرونة
+{id:24,name:"مكرونة بشاميل",category:"pasta",price:140,desc:"مكرونة بالبشاميل"},
+{id:25,name:"مكرونة وايت صوص",category:"pasta",price:160,desc:"كريمة وجبنة"},
+{id:26,name:"مكرونة ريد صوص",category:"pasta",price:130,desc:"صلصة طماطم"},
+{id:27,name:"مكرونة بالفراخ",category:"pasta",price:180,desc:"مكرونة وقطع فراخ"},
+{id:28,name:"سباجيتي بولونيز",category:"pasta",price:190,desc:"مكرونة وصلصة لحم"},
+{id:29,name:"لازانيا",category:"pasta",price:210,desc:"طبقات مكرونة وجبن"},
+
+ // البطاطس والمقبلات
+{id:30,name:"بطاطس مقلية",category:"fries",price:45,desc:"بطاطس ذهبية مقرمشة"},
+{id:31,name:"بطاطس بالجبنة",category:"fries",price:70,desc:"بطاطس وصوص الجبنة"},
+{id:32,name:"حلقات بصل",category:"fries",price:60,desc:"حلقات بصل مقرمشة"},
+{id:33,name:"ناجتس",category:"fries",price:85,desc:"قطع دجاج مقرمشة"},
+{id:34,name:"موزاريلا ستيكس",category:"fries",price:95,desc:"أصابع جبنة"},
+
+ // السلطات
+{id:35,name:"سلطة خضراء",category:"salad",price:40,desc:"خضروات طازجة"},
+{id:36,name:"سلطة سيزر",category:"salad",price:90,desc:"خس ودجاج وصوص سيزر"},
+{id:37,name:"كول سلو",category:"salad",price:45,desc:"سلطة الملفوف"},
+{id:38,name:"سلطة يونانية",category:"salad",price:80,desc:"خضروات وجبن"},
+
+ // الحلويات
+{id:39,name:"تشيز كيك",category:"dessert",price:100,desc:"حلوى كريمية"},
+{id:40,name:"براونيز",category:"dessert",price:85,desc:"كيك شوكولاتة"},
+{id:41,name:"وافل",category:"dessert",price:110,desc:"وافل بإضافات متنوعة"},
+{id:42,name:"بان كيك",category:"dessert",price:100,desc:"بان كيك بالعسل"},
+{id:43,name:"مولتن كيك",category:"dessert",price:120,desc:"كيك بالشوكولاتة"},
+
+ // العصائر
+{id:44,name:"عصير مانجو",category:"juice",price:55,desc:"عصير مانجو"},
+{id:45,name:"عصير فراولة",category:"juice",price:50,desc:"عصير فراولة"},
+{id:46,name:"عصير برتقال",category:"juice",price:45,desc:"عصير برتقال طازج"},
+{id:47,name:"عصير جوافة",category:"juice",price:45,desc:"عصير جوافة"},
+{id:48,name:"عصير ليمون",category:"juice",price:40,desc:"ليمون منعش"},
+{id:49,name:"كوكتيل فواكه",category:"juice",price:75,desc:"تشكيلة فواكه"},
+
+ // المشروبات الغازية
+{id:50,name:"كولا",category:"drink",price:30,desc:"مشروب غازي"},
+{id:51,name:"سبرايت",category:"drink",price:30,desc:"مشروب غازي"},
+{id:52,name:"فانتا",category:"drink",price:30,desc:"مشروب غازي"},
+{id:53,name:"مياه معدنية",category:"drink",price:15,desc:"مياه معدنية"},
+
+ // القهوة
+{id:54,name:"قهوة تركي",category:"coffee",price:40,desc:"قهوة تركية"},
+{id:55,name:"إسبريسو",category:"coffee",price:55,desc:"قهوة إسبريسو"},
+{id:56,name:"كابتشينو",category:"coffee",price:65,desc:"قهوة بالحليب"},
+{id:57,name:"لاتيه",category:"coffee",price:70,desc:"قهوة لاتيه"},
+{id:58,name:"موكا",category:"coffee",price:75,desc:"قهوة بالشوكولاتة"},
+{id:59,name:"هوت شوكليت",category:"coffee",price:65,desc:"شوكولاتة ساخنة"},
+
+ // الميلك شيك
+{id:60,name:"ميلك شيك شوكولاتة",category:"shake",price:80,desc:"حليب وشوكولاتة"},
+{id:61,name:"ميلك شيك فراولة",category:"shake",price:80,desc:"حليب وفراولة"},
+{id:62,name:"ميلك شيك فانيليا",category:"shake",price:75,desc:"حليب وفانيليا"},
+{id:63,name:"آيس كوفي",category:"shake",price:75,desc:"قهوة مثلجة"},
+{id:64,name:"فرابتشينو",category:"shake",price:90,desc:"قهوة مثلجة بالحليب"}
+
+];
+
+const categoryNames = [
+["all","الكل 🍽️"],
+["burger","البرجر 🍔"],
+["pizza","البيتزا 🍕"],
+["chicken","الفراخ 🍗"],
+["grill","المشويات 🔥"],
+["pasta","المكرونة 🍝"],
+["fries","المقبلات 🍟"],
+["salad","السلطات 🥗"],
+["dessert","الحلويات 🍰"],
+["juice","العصائر 🥭"],
+["drink","المشروبات 🥤"],
+["coffee","القهوة ☕"],
+["shake","الميلك شيك 🧋"]
+];
+
+let selectedCategory = "all";
+let cart = [];
+
+const categoriesBox = document.getElementById("categories");
+
+categoryNames.forEach(([id,name])=>{
+const button = document.createElement("button");
+button.className = "filter-btn" + (id==="all"?" active":"");
+button.textContent = name;
+
+button.onclick = ()=>{
+selectedCategory=id;
+document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+renderMenu();
+};
+
+categoriesBox.appendChild(button);
+});
+
+function renderMenu(){
+
+const grid = document.getElementById("menuGrid");
+const search = document.getElementById("search").value.trim().toLowerCase();
+
+const filtered = products.filter(p=>{
+const matchesCategory =
+selectedCategory==="all" || p.category===selectedCategory;
+const matchesSearch =
+p.name.toLowerCase().includes(search) ||
+p.desc.toLowerCase().includes(search);
+
+return matchesCategory && matchesSearch;
+});
+
+if(filtered.length===0){
+grid.innerHTML='<p class="empty">لا توجد أصناف مطابقة لبحثك.</p>';
+return;
+}
+
+grid.innerHTML=filtered.map(p=>`
+<div class="food-card">
+<img src="${photos[p.category]}" alt="${p.name}" loading="lazy">
+<div class="food-info">
+<h3>${p.name}</h3>
+<p>${p.desc}</p>
+<div class="price">${p.price} جنيه</div>
+<button class="btn" onclick="addToCart(${p.id})">
+أضف إلى السلة +
+</button>
+</div>
+</div>
+`).join("");
+
+}
+
+function addToCart(id){
+
+const product=products.find(p=>p.id===id);
+const found=cart.find(p=>p.id===id);
+
+if(found){
+found.qty++;
+}else{
+cart.push({...product,qty:1});
+}
+
+renderCart();
+
+}
+
+function changeQty(id,change){
+
+const item=cart.find(p=>p.id===id);
+if(!item)return;
+
+item.qty+=change;
+
+if(item.qty<=0){
+cart=cart.filter(p=>p.id!==id);
+}
+
+renderCart();
+
+}
+
+function removeItem(id){
+cart=cart.filter(p=>p.id!==id);
+renderCart();
+}
+
+function renderCart(){
+
+const box=document.getElementById("cartItems");
+const totalBox=document.getElementById("total");
+
+if(cart.length===0){
+box.innerHTML='<p class="empty">السلة فارغة حالياً.</p>';
+totalBox.textContent="0";
+return;
+}
+
+let total=0;
+
+box.innerHTML=cart.map(item=>{
+
+total+=item.price*item.qty;
+
+return `
+<div class="cart-item">
+<div>
+<strong>${item.name}</strong>
+<br>
+<small>${item.price} جنيه × ${item.qty}</small>
+</div>
+
+<div class="quantity">
+<button onclick="changeQty(${item.id},-1)">−</button>
+<span>${item.qty}</span>
+<button onclick="changeQty(${item.id},1)">+</button>
+<button class="remove" onclick="removeItem(${item.id})">حذف</button>
+</div>
+</div>
+`;
+
+}).join("");
+
+totalBox.textContent=total;
+
+}
+
+function checkout(){
+
+if(cart.length===0){
+alert("أضف أصنافاً إلى السلة أولاً");
+return;
+}
+
+const name=document.getElementById("customerName").value.trim();
+const phone=document.getElementById("customerPhone").value.trim();
+const address=document.getElementById("customerAddress").value.trim();
+const notes=document.getElementById("notes").value.trim();
+
+if(!name || !phone || !address){
+alert("من فضلك اكتب الاسم ورقم الهاتف والعنوان");
+return;
+}
+
+if(!/^201\d{9}$/.test(RESTAURANT_NUMBER)){
+alert("يجب وضع رقم واتساب المطعم الصحيح في الكود.");
+return;
+}
+
+const total=cart.reduce((sum,p)=>sum+p.price*p.qty,0);
+
+const items=cart.map(p=>
+`${p.name} × ${p.qty} = ${p.price*p.qty} جنيه`
+).join("\n");
+
+const message=
+`طلب جديد من TASTY RESTAURANT 🍔
+
+اسم العميل: ${name}
+رقم العميل: ${phone}
+العنوان: ${address}
+
+الطلبات:
+${items}
+
+الإجمالي: ${total} جنيه
+
+ملاحظات: ${notes || "لا توجد"}`;
+
+const url="https://wa.me/"+RESTAURANT_NUMBER+
+"?text="+encodeURIComponent(message);
+
+window.open(url,"_blank");
+
+}
+
+renderMenu();
+
+</script>
+</body>
+</html>
