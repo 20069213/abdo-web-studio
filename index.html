@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d1b">
+<meta name="description" content="ABDO WEB STUDIO - تصميم وتطوير مواقع إلكترونية احترافية">
 <title>ABDO WEB STUDIO | تصميم مواقع احترافية</title>
-<meta name="description" content="ABDO WEB STUDIO - تصميم وتطوير مواقع إلكترونية احترافية للمشروعات والأعمال.">
 
 <style>
 * {
@@ -50,7 +50,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(8,13,27,.95);
+  background: rgba(8,13,27,.96);
   border-bottom: 1px solid #1d2b45;
   backdrop-filter: blur(12px);
 }
@@ -64,7 +64,7 @@ nav {
 }
 
 .logo {
-  font-size: 23px;
+  font-size: 22px;
   font-weight: bold;
   color: var(--cyan);
 }
@@ -72,7 +72,8 @@ nav {
 nav ul {
   display: flex;
   list-style: none;
-  gap: 25px;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
 nav ul a {
@@ -89,19 +90,30 @@ nav ul a:hover {
   display: flex;
   align-items: center;
   text-align: center;
-  background:
-  radial-gradient(ellipse at top, #103b70 0%, transparent 60%);
+  background: radial-gradient(ellipse at top, #103b70 0%, transparent 65%);
 }
 
 .hero-content {
   max-width: 850px;
   margin: auto;
   padding: 85px 0;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .tag {
   display: inline-block;
-  border: 1px solid #168cff;
+  border: 1px solid var(--blue);
   color: var(--cyan);
   padding: 7px 20px;
   border-radius: 30px;
@@ -127,14 +139,14 @@ nav ul a:hover {
 .btn {
   display: inline-block;
   background: linear-gradient(100deg, #087cff, #00c9e8);
-  padding: 13px 27px;
+  padding: 12px 25px;
   border-radius: 10px;
   color: white;
   font-weight: bold;
   transition: .3s;
   border: none;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .btn:hover {
@@ -197,11 +209,16 @@ section {
 
 .card p {
   color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.projects {
+  background: #0b1221;
 }
 
 .project {
   background: linear-gradient(145deg, #142644, #0c1425);
-  min-height: 190px;
+  min-height: 200px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -210,6 +227,12 @@ section {
   border-radius: 15px;
   border: 1px solid #253c60;
   padding: 25px;
+  transition: .3s;
+}
+
+.project:hover {
+  transform: translateY(-6px);
+  border-color: var(--cyan);
 }
 
 .project .icon {
@@ -218,10 +241,31 @@ section {
 
 .project h3 {
   margin: 10px 0;
+  color: var(--cyan);
 }
 
 .project p {
   color: var(--muted);
+}
+
+.price {
+  font-size: 29px;
+  font-weight: bold;
+  color: #00e5a0;
+  margin: 15px 0;
+}
+
+.price-card {
+  text-align: center;
+}
+
+.featured {
+  border: 2px solid var(--blue);
+  transform: scale(1.03);
+}
+
+.price-card .btn {
+  margin-top: 15px;
 }
 
 .about {
@@ -265,6 +309,10 @@ input:focus, textarea:focus, select:focus {
   border-color: var(--cyan);
 }
 
+select option {
+  background: #111a2d;
+}
+
 textarea {
   min-height: 130px;
   resize: vertical;
@@ -293,8 +341,7 @@ footer span {
   }
 
   nav ul {
-    gap: 13px;
-    flex-wrap: wrap;
+    gap: 12px;
     justify-content: center;
     font-size: 13px;
   }
@@ -314,6 +361,10 @@ footer span {
   .btn-outline {
     margin: 10px 0 0;
   }
+
+  .featured {
+    transform: none;
+  }
 }
 </style>
 </head>
@@ -323,12 +374,13 @@ footer span {
 <header>
   <div class="container">
     <nav>
-      <a href="#" class="logo">ABDO WEB STUDIO</a>
+      <a href="#home" class="logo">ABDO WEB STUDIO</a>
 
       <ul>
         <li><a href="#home">الرئيسية</a></li>
-        <li><a href="#services">خدماتنا</a></li>
+        <li><a href="#services">الخدمات</a></li>
         <li><a href="#projects">أعمالنا</a></li>
+        <li><a href="#pricing">الأسعار</a></li>
         <li><a href="#about">من نحن</a></li>
         <li><a href="#contact">تواصل معنا</a></li>
       </ul>
@@ -338,6 +390,7 @@ footer span {
 
 <main>
 
+<!-- الرئيسية -->
 <section class="hero" id="home">
   <div class="container">
     <div class="hero-content">
@@ -350,18 +403,18 @@ footer span {
       </h1>
 
       <p>
-        نحول أفكارك إلى مواقع إلكترونية عصرية،
-        سريعة ومتوافقة مع جميع الأجهزة.
+        نحول أفكارك إلى مواقع إلكترونية عصرية
+        وسريعة ومتوافقة مع جميع الأجهزة.
       </p>
 
       <a href="#contact" class="btn">اطلب موقعك الآن</a>
-
       <a href="#services" class="btn btn-outline">اكتشف خدماتنا</a>
 
     </div>
   </div>
 </section>
 
+<!-- الخدمات -->
 <section id="services">
   <div class="container">
 
@@ -375,19 +428,19 @@ footer span {
       <div class="card">
         <div class="icon">🌐</div>
         <h3>تصميم المواقع</h3>
-        <p>تصميم مواقع احترافية للشركات والمشروعات والأفراد.</p>
+        <p>مواقع احترافية للشركات والمشروعات والأفراد.</p>
       </div>
 
       <div class="card">
         <div class="icon">🛒</div>
         <h3>المتاجر الإلكترونية</h3>
-        <p>إنشاء واجهات متاجر لعرض المنتجات واستقبال طلبات العملاء.</p>
+        <p>واجهات متاجر لعرض المنتجات واستقبال الطلبات.</p>
       </div>
 
       <div class="card">
         <div class="icon">📱</div>
         <h3>تصميم متجاوب</h3>
-        <p>مواقع تعمل بشكل ممتاز على الهاتف والكمبيوتر والتابلت.</p>
+        <p>مواقع تعمل على الهاتف والكمبيوتر والتابلت.</p>
       </div>
 
       <div class="card">
@@ -400,12 +453,13 @@ footer span {
   </div>
 </section>
 
-<section id="projects">
+<!-- الأعمال -->
+<section class="projects" id="projects">
   <div class="container">
 
     <div class="section-title">
       <h2>نماذج أعمالنا</h2>
-      <p>نماذج تجريبية توضح أنواع المواقع التي نستطيع تنفيذها.</p>
+      <p>نماذج تجريبية لأنواع المواقع التي نقدمها.</p>
     </div>
 
     <div class="cards">
@@ -413,25 +467,76 @@ footer span {
       <div class="project">
         <div class="icon">🍔</div>
         <h3>موقع مطعم</h3>
-        <p>نموذج تصميم لمطعم يعرض الوجبات والخدمات.</p>
+        <p>تصميم تجريبي لعرض الوجبات والخدمات.</p>
       </div>
 
       <div class="project">
         <div class="icon">👕</div>
         <h3>متجر ملابس</h3>
-        <p>نموذج متجر إلكتروني لعرض المنتجات.</p>
+        <p>تصميم تجريبي لعرض المنتجات.</p>
       </div>
 
       <div class="project">
         <div class="icon">💼</div>
         <h3>موقع شركة</h3>
-        <p>نموذج موقع تعريفي لعرض خدمات الشركات.</p>
+        <p>تصميم تجريبي لعرض خدمات الشركات.</p>
       </div>
 
     </div>
   </div>
 </section>
 
+<!-- الأسعار -->
+<section id="pricing">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>باقات الأسعار</h2>
+      <p>اختر الباقة المناسبة لمشروعك.</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card price-card">
+        <div class="icon">🚀</div>
+        <h3>باقة البداية</h3>
+        <div class="price">500 جنيه</div>
+        <p>موقع تعريفي بسيط</p>
+        <p>تصميم متجاوب</p>
+        <p>زر واتساب</p>
+        <a href="#contact" class="btn">اطلب الباقة</a>
+      </div>
+
+      <div class="card price-card featured">
+        <div class="icon">💎</div>
+        <h3>باقة الاحتراف</h3>
+        <div class="price">1000 جنيه</div>
+        <p>حتى 5 صفحات</p>
+        <p>تصميم احترافي</p>
+        <p>معرض أعمال</p>
+        <a href="#contact" class="btn">اطلب الباقة</a>
+      </div>
+
+      <div class="card price-card">
+        <div class="icon">🛒</div>
+        <h3>باقة المتجر</h3>
+        <div class="price">2000 جنيه</div>
+        <p>واجهة متجر إلكتروني</p>
+        <p>عرض المنتجات</p>
+        <p>تصميم متجاوب</p>
+        <a href="#contact" class="btn">اطلب الباقة</a>
+      </div>
+
+    </div>
+
+    <p style="text-align:center;color:#a6b3c8;margin-top:30px">
+      الأسعار مبدئية، ويتم تحديد التكلفة النهائية حسب تفاصيل المشروع.
+    </p>
+
+  </div>
+</section>
+
+<!-- من نحن -->
 <section class="about" id="about">
   <div class="container">
 
@@ -441,7 +546,7 @@ footer span {
       </div>
 
       <p>
-        ABDO WEB STUDIO هو مشروع متخصص في تصميم وتطوير
+        ABDO WEB STUDIO مشروع متخصص في تصميم وتطوير
         مواقع الويب. هدفنا تقديم تصميمات عصرية وتجربة
         استخدام سهلة ومميزة، ومساعدة أصحاب المشروعات
         على الوصول إلى عملائهم عبر الإنترنت.
@@ -451,45 +556,38 @@ footer span {
   </div>
 </section>
 
+<!-- التواصل -->
 <section id="contact">
   <div class="container">
 
     <div class="section-title">
       <h2>اطلب موقعك الآن</h2>
-      <p>اكتب بياناتك وتفاصيل المشروع وسنساعدك في طلبك.</p>
+      <p>أرسل تفاصيل مشروعك وسنتواصل معك.</p>
     </div>
 
     <div class="contact-box">
 
       <form id="orderForm">
 
-        <input
-          type="text"
-          id="name"
-          placeholder="اسمك"
-          required
-        >
+        <input type="text" id="name"
+          placeholder="اسمك" required>
 
-        <input
-          type="email"
-          id="email"
-          placeholder="البريد الإلكتروني (اختياري)"
-        >
+        <input type="email" id="email"
+          placeholder="البريد الإلكتروني (اختياري)">
 
         <select id="service" required>
           <option value="">اختر الخدمة المطلوبة</option>
+          <option>باقة البداية - 500 جنيه</option>
+          <option>باقة الاحتراف - 1000 جنيه</option>
+          <option>باقة المتجر - 2000 جنيه</option>
           <option>تصميم موقع شركة</option>
-          <option>تصميم متجر إلكتروني</option>
-          <option>تصميم موقع مطعم</option>
           <option>تصميم موقع شخصي</option>
           <option>خدمة أخرى</option>
         </select>
 
-        <textarea
-          id="details"
+        <textarea id="details"
           placeholder="اكتب تفاصيل مشروعك..."
-          required
-        ></textarea>
+          required></textarea>
 
         <button type="submit" class="btn">
           إرسال الطلب عبر واتساب
@@ -505,18 +603,19 @@ footer span {
 
 <footer>
   <p>
-    © 2026 <span>ABDO WEB STUDIO</span> -
-    جميع الحقوق محفوظة
+    © 2026 <span>ABDO WEB STUDIO</span>
+    - جميع الحقوق محفوظة
   </p>
   <p>Designed with passion 💙</p>
 </footer>
 
 <script>
 
-// ضع رقم واتسابك هنا مع كود الدولة
-const WHATSAPP_NUMBER = "201223862890";
+// اكتب رقم واتسابك بصيغة دولية بدون +
+const WHATSAPP_NUMBER = "201XXXXXXXXX";
 
-document.getElementById("orderForm").addEventListener("submit", function(e) {
+document.getElementById("orderForm")
+.addEventListener("submit", function(e) {
 
   e.preventDefault();
 
@@ -525,8 +624,18 @@ document.getElementById("orderForm").addEventListener("submit", function(e) {
   const service = document.getElementById("service").value;
   const details = document.getElementById("details").value.trim();
 
+  if (!name || !service || !details) {
+    alert("من فضلك أكمل البيانات المطلوبة");
+    return;
+  }
+
+  if (WHATSAPP_NUMBER === "201XXXXXXXXX") {
+    alert("يرجى إضافة رقم واتساب الحقيقي في الكود");
+    return;
+  }
+
   const message =
-`طلب خدمة جديد من ABDO WEB STUDIO
+`طلب جديد من ABDO WEB STUDIO
 
 الاسم: ${name}
 البريد الإلكتروني: ${email || "غير محدد"}
@@ -535,7 +644,8 @@ document.getElementById("orderForm").addEventListener("submit", function(e) {
 تفاصيل المشروع:
 ${details}`;
 
-  const url = "https://wa.me/" + WHATSAPP_NUMBER +
+  const url =
+    "https://wa.me/" + WHATSAPP_NUMBER +
     "?text=" + encodeURIComponent(message);
 
   window.open(url, "_blank");
