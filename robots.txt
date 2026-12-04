@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://20069213.github.io/abdo-web-studio/sitemap.xml
