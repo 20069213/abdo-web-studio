@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABDO STORE</title>
+<style>
+:root{
+  --blue:#2563eb;
+  --dark:#101828;
+  --muted:#667085;
+  --bg:#f5f7fb;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,Tahoma,sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+  background:#fff;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 3px 18px #0000000a;
+}
+.logo{font-size:23px;font-weight:900;color:var(--blue)}
+.header-actions{display:flex;gap:10px}
+.btn{
+  border:0;
+  padding:11px 16px;
+  border-radius:10px;
+  background:var(--blue);
+  color:white;
+  font-weight:bold;
+}
+.btn.light{background:#eef3ff;color:var(--blue)}
+.hero{
+  margin:25px auto;
+  width:90%;
+  padding:55px 30px;
+  border-radius:24px;
+  background:linear-gradient(120deg,#142b59,#2563eb);
+  color:white;
+  text-align:center;
+}
+.hero h1{font-size:clamp(30px,5vw,48px);margin-bottom:15px}
+.hero p{color:#e0eaff;line-height:1.8}
+.hero .btn{margin-top:22px;background:white;color:var(--blue)}
+.container{width:90%;max-width:1200px;margin:35px auto}
+.section-title{font-size:25px;margin-bottom:20px}
+.tools{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:22px;
+}
+.tools input{
+  flex:1;
+  min-width:200px;
+  border:1px solid #e2e8f0;
+  border-radius:11px;
+  padding:13px;
+  background:white;
+  outline:none;
+}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{
+  padding:10px 15px;
+  border:1px solid #e2e8f0;
+  background:white;
+  border-radius:10px;
+  color:var(--dark);
+}
+.filter.active{background:var(--blue);color:white;border-color:var(--blue)}
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.product{
+  background:white;
+  border-radius:17px;
+  overflow:hidden;
+  border:1px solid #edf0f5;
+  transition:.25s;
+}
+.product:hover{transform:translateY(-5px);box-shadow:0 12px 30px #0000000c}
+.product img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  background:#eee;
+}
+.product-info{padding:17px}
+.product-info h3{font-size:18px;margin-bottom:9px}
+.product-info p{color:var(--muted);font-size:14px;line-height:1.6;min-height:42px}
+.price{font-size:19px;font-weight:900;color:var(--blue);margin:13px 0}
+.add{width:100%;padding:12px;border:0;border-radius:10px;background:var(--blue);color:white;font-weight:bold}
+.empty{text-align:center;color:var(--muted);padding:35px;display:none}
+.cart{
+  background:white;
+  padding:22px;
+  border-radius:18px;
+  margin-top:35px;
+  border:1px solid #edf0f5;
+}
+.cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:13px 0;
+  border-bottom:1px solid #eee;
+}
+.cart-item small{color:var(--muted)}
+.quantity{display:flex;align-items:center;gap:8px}
+.quantity button{
+  width:28px;height:28px;border:0;border-radius:7px;
+  background:#eef3ff;color:var(--blue);font-weight:bold;
+}
+.remove{border:0;background:none;color:#dc2626;font-size:13px}
+.total{font-size:21px;font-weight:bold;margin-top:20px}
+.note{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.7}
+footer{
+  text-align:center;padding:28px 15px;
+  color:var(--muted);margin-top:45px;background:white;
+}
+@media(max-width:600px){
+  header{padding:14px 5%}
+  .logo{font-size:19px}
+  .hero{padding:40px 18px}
+  .cart-item{align-items:flex-start;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ABDO STORE</div>
+  <div class="header-actions">
+    <button class="btn light" onclick="changeLanguage()" id="langBtn">English</button>
+    <button class="btn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">
+      🛒 <span data-ar="السلة" data-en="Cart">السلة</span> (<span id="cartCount">0</span>)
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1 data-ar="اكتشف تجربة تسوق مختلفة" data-en="Discover a Better Shopping Experience">اكتشف تجربة تسوق مختلفة</h1>
+  <p data-ar="منتجات مميزة، تصميم عصري، وتجربة تسوق سهلة وسريعة." data-en="Amazing products, modern design, and a simple shopping experience.">منتجات مميزة، تصميم عصري، وتجربة تسوق سهلة وسريعة.</p>
+  <button class="btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})" data-ar="تسوق الآن" data-en="Shop Now">تسوق الآن</button>
+</section>
+
+<main class="container" id="shop">
+  <h2 class="section-title" data-ar="اكتشف منتجاتنا" data-en="Explore Products">اكتشف منتجاتنا</h2>
+
+  <div class="tools">
+    <input id="search" type="search" placeholder="ابحث عن منتج..." oninput="renderProducts()">
+    <div class="filters">
+      <button class="filter active" data-category="all" onclick="setCategory('all',this)" data-ar="الكل" data-en="All">الكل</button>
+      <button class="filter" data-category="electronics" onclick="setCategory('electronics',this)" data-ar="إلكترونيات" data-en="Electronics">إلكترونيات</button>
+      <button class="filter" data-category="fashion" onclick="setCategory('fashion',this)" data-ar="ملابس" data-en="Fashion">ملابس</button>
+      <button class="filter" data-category="accessories" onclick="setCategory('accessories',this)" data-ar="إكسسوارات" data-en="Accessories">إكسسوارات</button>
+    </div>
+  </div>
+
+  <div class="products" id="products"></div>
+  <div class="empty" id="empty" data-ar="لا توجد منتجات مطابقة للبحث." data-en="No matching products found.">لا توجد منتجات مطابقة للبحث.</div>
+
+  <section class="cart" id="cart">
+    <div class="cart-head">
+      <h2 data-ar="🛒 سلة المشتريات" data-en="🛒 Shopping Cart">🛒 سلة المشتريات</h2>
+      <button class="btn light" onclick="clearCart()" data-ar="إفراغ السلة" data-en="Clear Cart">إفراغ السلة</button>
+    </div>
+    <div id="cartItems">
+      <p class="note" data-ar="السلة فارغة حالياً. أضف بعض المنتجات!" data-en="Your cart is empty. Add some products!">السلة فارغة حالياً. أضف بعض المنتجات!</p>
+    </div>
+    <div class="total">
+      <span data-ar="الإجمالي:" data-en="Total:">الإجمالي:</span>
+      <span id="total">0</span> EGP
+    </div>
+    <p class="note" data-ar="هذا متجر تجريبي للعرض فقط. لا توجد مدفوعات أو طلبات حقيقية." data-en="This is a demo store. No real payments or orders are processed.">هذا متجر تجريبي للعرض فقط. لا توجد مدفوعات أو طلبات حقيقية.</p>
+  </section>
+</main>
+
+<footer>
+  <h3>ABDO STORE</h3>
+  <p>© 2026 ABDO WEB STUDIO - All Rights Reserved</p>
+</footer>
+
+<script>
+const productsData = [
+  {id:1,name:"سماعة لاسلكية",en:"Wireless Headphones",category:"electronics",price:850,image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600",desc:"سماعة بتصميم عصري وصوت واضح.",enDesc:"Modern headphones with clear sound."},
+  {id:2,name:"ساعة ذكية",en:"Smart Watch",category:"electronics",price:1200,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600",desc:"ساعة ذكية بتصميم أنيق.",enDesc:"A stylish smart watch."},
+  {id:3,name:"حذاء رياضي",en:"Sneakers",category:"fashion",price:950,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600",desc:"حذاء مناسب للاستخدام اليومي.",enDesc:"Shoes for everyday use."},
+  {id:4,name:"حقيبة أنيقة",en:"Fashion Bag",category:"fashion",price:700,image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600",desc:"حقيبة عملية بتصميم جميل.",enDesc:"A practical bag with a beautiful design."},
+  {id:5,name:"نظارة شمسية",en:"Sunglasses",category:"accessories",price:400,image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600",desc:"نظارة بإطلالة عصرية.",enDesc:"Sunglasses with a modern look."},
+  {id:6,name:"كاميرا",en:"Camera",category:"electronics",price:3500,image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600",desc:"كاميرا لمحبي التصوير.",enDesc:"A camera for photography lovers."},
+  {id:7,name:"محفظة",en:"Wallet",category:"accessories",price:300,image:"https://images.unsplash.com/photo-1627123424574-724758594e93?w=600",desc:"محفظة بتصميم بسيط وأنيق.",enDesc:"A simple and elegant wallet."},
+  {id:8,name:"قميص",en:"Shirt",category:"fashion",price:550,image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600",desc:"قميص مريح للاستخدام اليومي.",enDesc:"A comfortable everyday shirt."}
+];
+
+let cart = [];
+let category = "all";
+let language = "ar";
+
+function renderProducts(){
+  const search = document.getElementById("search").value.trim().toLowerCase();
+  const list = productsData.filter(p=>{
+    const name = language === "ar" ? p.name : p.en;
+    return (category === "all" || p.category === category) &&
+      (name.toLowerCase().includes(search) || p.name.toLowerCase().includes(search) || p.en.toLowerCase().includes(search));
+  });
+
+  document.getElementById("products").innerHTML = list.map(p=>`
+    <article class="product">
+      <img src="${p.image}" alt="${p.en}" loading="lazy">
+      <div class="product-info">
+        <h3>${language === "ar" ? p.name : p.en}</h3>
+        <p>${language === "ar" ? p.desc : p.enDesc}</p>
+        <div class="price">${p.price.toLocaleString()} EGP</div>
+        <button class="add" onclick="addToCart(${p.id})">${language === "ar" ? "أضف إلى السلة" : "Add to Cart"}</button>
+      </div>
+    </article>
+  `).join("");
+
+  document.getElementById("empty").style.display = list.length ? "none" : "block";
+}
+
+function setCategory(value,button){
+  category = value;
+  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  renderProducts();
+}
+
+function addToCart(id){
+  const found = cart.find(item=>item.id === id);
+  if(found) found.quantity++;
+  else cart.push({id,quantity:1});
+  renderCart();
+}
+
+function changeQuantity(id,amount){
+  const item = cart.find(p=>p.id === id);
+  if(!item)return;
+  item.quantity += amount;
+  if(item.quantity <= 0) cart = cart.filter(p=>p.id !== id);
+  renderCart();
+}
+
+function removeItem(id){
+  cart = cart.filter(p=>p.id !== id);
+  renderCart();
+}
+
+function clearCart(){
+  cart = [];
+  renderCart();
+}
+
+function renderCart(){
+  const area = document.getElementById("cartItems");
+  let total = 0;
+  let count = 0;
+
+  if(cart.length === 0){
+    area.innerHTML = `<p class="note">${language === "ar" ? "السلة فارغة حالياً. أضف بعض المنتجات!" : "Your cart is empty. Add some products!"}</p>`;
+  }else{
+    area.innerHTML = cart.map(item=>{
+      const p = productsData.find(x=>x.id === item.id);
+      total += p.price * item.quantity;
+      count += item.quantity;
+      return `
+        <div class="cart-item">
+          <div>
+            <strong>${language === "ar" ? p.name : p.en}</strong><br>
+            <small>${p.price.toLocaleString()} EGP</small>
+          </div>
+          <div class="quantity">
+            <button onclick="changeQuantity(${p.id},1)">+</button>
+            <span>${item.quantity}</span>
+            <button onclick="changeQuantity(${p.id},-1)">−</button>
+            <button class="remove" onclick="removeItem(${p.id})">${language === "ar" ? "حذف" : "Remove"}</button>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  document.getElementById("total").textContent = total.toLocaleString();
+  document.getElementById("cartCount").textContent = count;
+}
+
+function changeLanguage(){
+  language = language === "ar" ? "en" : "ar";
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-ar][data-en]").forEach(el=>{
+    el.textContent = el.dataset[language];
+  });
+
+  document.getElementById("langBtn").textContent = language === "ar" ? "English" : "العربية";
+  document.getElementById("search").placeholder = language === "ar" ? "ابحث عن منتج..." : "Search products...";
+  renderProducts();
+  renderCart();
+}
+
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
