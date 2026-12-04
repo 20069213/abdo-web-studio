@@ -14,102 +14,43 @@
 
 <style>
 :root{
- --blue:#2563eb;
- --blue2:#0ea5e9;
- --dark:#101828;
- --muted:#667085;
- --bg:#ffffff;
- --soft:#f5f8ff;
- --border:#e7ecf4;
- --shadow:0 15px 45px rgba(16,24,40,.07);
+ --blue:#2563eb;--blue2:#0ea5e9;--dark:#101828;
+ --muted:#667085;--bg:#fff;--soft:#f5f8ff;
+ --border:#e7ecf4;--shadow:0 15px 45px rgba(16,24,40,.07)
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{
- font-family:'Cairo',sans-serif;
- color:var(--dark);
- background:var(--bg);
- line-height:1.8;
- overflow-x:hidden;
-}
+body{font-family:'Cairo',sans-serif;color:var(--dark);background:var(--bg);line-height:1.8;overflow-x:hidden}
 body.en{font-family:'Inter',sans-serif}
 a{text-decoration:none;color:inherit}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
 .container{width:min(1160px,91%);margin:auto}
-.topbar{
- position:sticky;top:0;z-index:1000;
- background:rgba(255,255,255,.93);
- backdrop-filter:blur(15px);
- border-bottom:1px solid var(--border);
-}
-.nav{
- min-height:78px;display:flex;align-items:center;
- justify-content:space-between;gap:20px;
-}
+.topbar{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.93);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{font-size:22px;font-weight:900;letter-spacing:-1px}
 .logo span{color:var(--blue)}
 .navlinks{display:flex;align-items:center;gap:25px}
 .navlinks a{font-size:14px;font-weight:700;color:#475467;transition:.2s}
 .navlinks a:hover{color:var(--blue)}
 .nav-actions{display:flex;align-items:center;gap:10px}
-.lang,.menu-btn{
- border:1px solid var(--border);background:white;
- border-radius:10px;padding:9px 13px;font-weight:800;color:var(--dark)
-}
+.lang,.menu-btn{border:1px solid var(--border);background:white;border-radius:10px;padding:9px 13px;font-weight:800;color:var(--dark)}
 .menu-btn{display:none}
-.primary{
- display:inline-flex;align-items:center;justify-content:center;
- background:var(--blue);color:white;border:0;
- border-radius:11px;padding:12px 22px;font-weight:800;
- transition:.25s;box-shadow:0 8px 20px #2563eb25
-}
+.primary{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:white;border:0;border-radius:11px;padding:12px 22px;font-weight:800;transition:.25s;box-shadow:0 8px 20px #2563eb25}
 .primary:hover{background:#174bc2;transform:translateY(-3px)}
-.secondary{
- display:inline-flex;align-items:center;justify-content:center;
- padding:11px 20px;border:1px solid var(--border);
- border-radius:11px;background:white;font-weight:800;
- transition:.2s
-}
+.secondary{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border:1px solid var(--border);border-radius:11px;background:white;font-weight:800;transition:.2s}
 .secondary:hover{border-color:var(--blue);color:var(--blue)}
-.hero{
- position:relative;overflow:hidden;
- padding:105px 0 90px;
- background:
- radial-gradient(ellipse at 85% 20%,#dbeafe 0,transparent 38%),
- radial-gradient(ellipse at 10% 90%,#e0f2fe 0,transparent 35%),
- #fff;
-}
-.hero-grid{
- display:grid;grid-template-columns:1.1fr .9fr;
- align-items:center;gap:55px
-}
-.eyebrow{
- display:inline-flex;align-items:center;gap:9px;
- background:#eff6ff;color:var(--blue);
- padding:7px 14px;border-radius:30px;
- font-size:13px;font-weight:800;border:1px solid #dbeafe
-}
+.hero{position:relative;overflow:hidden;padding:105px 0 90px;background:radial-gradient(ellipse at 85% 20%,#dbeafe 0,transparent 38%),radial-gradient(ellipse at 10% 90%,#e0f2fe 0,transparent 35%),#fff}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:55px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;background:#eff6ff;color:var(--blue);padding:7px 14px;border-radius:30px;font-size:13px;font-weight:800;border:1px solid #dbeafe}
 .dot{width:8px;height:8px;background:#22c55e;border-radius:50%}
-.hero h1{
- font-size:clamp(38px,5.5vw,66px);
- line-height:1.25;font-weight:900;margin:23px 0 15px;
- letter-spacing:-1.5px
-}
-.gradient{
- background:linear-gradient(90deg,#2563eb,#0ea5e9);
- -webkit-background-clip:text;background-clip:text;color:transparent
-}
+.hero h1{font-size:clamp(38px,5.5vw,66px);line-height:1.25;font-weight:900;margin:23px 0 15px;letter-spacing:-1.5px}
+.gradient{background:linear-gradient(90deg,#2563eb,#0ea5e9);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-desc{font-size:17px;color:var(--muted);max-width:570px}
 .hero-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hero-note{margin-top:27px;color:#98a2b3;font-size:13px}
 .hero-visual{position:relative;min-height:380px;display:grid;place-items:center}
-.visual-card{
- width:min(100%,420px);padding:18px;
- background:white;border:1px solid #e6edf7;
- border-radius:25px;box-shadow:0 30px 80px #1d4ed820;
- transform:rotate(-3deg);position:relative
-}
+.visual-card{width:min(100%,420px);padding:18px;background:white;border:1px solid #e6edf7;border-radius:25px;box-shadow:0 30px 80px #1d4ed820;transform:rotate(-3deg);position:relative}
 .browser{border:1px solid var(--border);border-radius:15px;overflow:hidden}
 .browser-top{height:38px;background:#f8fafc;display:flex;align-items:center;gap:5px;padding:0 12px}
 .browser-top i{width:8px;height:8px;border-radius:50%;background:#cbd5e1}
@@ -120,11 +61,7 @@ button{cursor:pointer}
 .mock-button{width:95px;height:29px;background:var(--blue);border-radius:7px;margin-top:20px}
 .mock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:25px}
 .mock-grid div{height:85px;background:white;border:1px solid #e6edf7;border-radius:10px}
-.float-tag{
- position:absolute;background:white;padding:12px 16px;
- border-radius:13px;box-shadow:var(--shadow);
- font-size:13px;font-weight:800;border:1px solid var(--border)
-}
+.float-tag{position:absolute;background:white;padding:12px 16px;border-radius:13px;box-shadow:var(--shadow);font-size:13px;font-weight:800;border:1px solid var(--border)}
 .tag-one{top:35px;right:-5px}
 .tag-two{bottom:35px;left:-10px}
 .section{padding:85px 0}
@@ -134,108 +71,54 @@ button{cursor:pointer}
 .section-head h2{font-size:clamp(28px,4vw,40px);font-weight:900;margin:7px 0}
 .section-head p{color:var(--muted);max-width:620px;margin:auto}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
-.about-box{
- background:white;border:1px solid var(--border);
- border-radius:20px;padding:30px;box-shadow:var(--shadow)
-}
+.about-box{background:white;border:1px solid var(--border);border-radius:20px;padding:30px;box-shadow:var(--shadow)}
 .about-box h3{font-size:25px;margin-bottom:12px}
 .about-box p{color:var(--muted)}
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.stat{
- background:white;border:1px solid var(--border);
- padding:20px;border-radius:16px
-}
+.stat{background:white;border:1px solid var(--border);padding:20px;border-radius:16px}
 .stat strong{display:block;color:var(--blue);font-size:25px}
 .stat span{color:var(--muted);font-size:13px}
-.filters{
- display:flex;justify-content:center;flex-wrap:wrap;
- gap:10px;margin-bottom:23px
-}
-.filter{
- border:1px solid var(--border);background:white;
- border-radius:30px;padding:9px 18px;
- color:#475467;font-weight:800;font-size:13px
-}
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:23px}
+.filter{border:1px solid var(--border);background:white;border-radius:30px;padding:9px 18px;color:#475467;font-weight:800;font-size:13px}
 .filter.active,.filter:hover{background:var(--blue);border-color:var(--blue);color:white}
 .search-wrap{max-width:430px;margin:0 auto 30px}
-.search{
- width:100%;border:1px solid var(--border);border-radius:12px;
- padding:13px 16px;background:white;outline:none
-}
+.search{width:100%;border:1px solid var(--border);border-radius:12px;padding:13px 16px;background:white;outline:none}
 .search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb15}
-.projects{
- display:grid;grid-template-columns:repeat(3,1fr);gap:23px
-}
-.project{
- background:white;border:1px solid var(--border);
- border-radius:18px;overflow:hidden;transition:.3s;
- box-shadow:0 8px 24px rgba(16,24,40,.035)
-}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
+.project{background:white;border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:.3s;box-shadow:0 8px 24px rgba(16,24,40,.035)}
 .project:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
 .project-image{height:205px;position:relative;overflow:hidden;background:#eaf1ff}
 .project-image img{width:100%;height:100%;object-fit:cover;transition:.5s}
 .project:hover img{transform:scale(1.06)}
-.project-status{
- position:absolute;top:13px;right:13px;
- background:white;padding:5px 10px;border-radius:20px;
- font-size:11px;font-weight:900
-}
+.project-status{position:absolute;top:13px;right:13px;background:white;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:900}
 .project-info{padding:20px}
 .project-info h3{font-size:19px;margin:7px 0}
 .project-info p{font-size:13px;color:var(--muted);min-height:55px}
 .project-category{font-size:11px;color:var(--blue);font-weight:900}
 .project-actions{display:flex;gap:9px;margin-top:17px}
-.project-actions a{
- flex:1;text-align:center;padding:9px 10px;
- border-radius:9px;background:#eff6ff;color:var(--blue);
- font-size:12px;font-weight:900
-}
+.project-actions a{flex:1;text-align:center;padding:9px 10px;border-radius:9px;background:#eff6ff;color:var(--blue);font-size:12px;font-weight:900}
 .project-actions a:hover{background:var(--blue);color:white}
 .empty{text-align:center;color:var(--muted);padding:30px;display:none}
-.services{
- display:grid;grid-template-columns:repeat(3,1fr);gap:18px
-}
-.service{
- background:white;border:1px solid var(--border);
- padding:25px;border-radius:17px;transition:.25s
-}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.service{background:white;border:1px solid var(--border);padding:25px;border-radius:17px;transition:.25s}
 .service:hover{border-color:#93c5fd;transform:translateY(-5px)}
-.service-icon{
- width:48px;height:48px;display:grid;place-items:center;
- background:#eff6ff;border-radius:13px;font-size:23px;margin-bottom:15px
-}
+.service-icon{width:48px;height:48px;display:grid;place-items:center;background:#eff6ff;border-radius:13px;font-size:23px;margin-bottom:15px}
 .service h3{font-size:18px;margin-bottom:7px}
 .service p{font-size:13px;color:var(--muted)}
 .skills{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
-.skill{
- background:white;border:1px solid var(--border);
- padding:11px 19px;border-radius:11px;font-size:14px;font-weight:800
-}
-.process{
- display:grid;grid-template-columns:repeat(4,1fr);gap:15px
-}
+.skill{background:white;border:1px solid var(--border);padding:11px 19px;border-radius:11px;font-size:14px;font-weight:800}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
 .step{background:white;border:1px solid var(--border);padding:22px;border-radius:16px}
 .step b{font-size:26px;color:var(--blue)}
 .step h3{font-size:17px;margin:7px 0}
 .step p{font-size:13px;color:var(--muted)}
-.contact-card{
- background:linear-gradient(120deg,#1d4ed8,#0ea5e9);
- border-radius:25px;padding:48px;color:white;
- display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center
-}
+.contact-card{background:linear-gradient(120deg,#1d4ed8,#0ea5e9);border-radius:25px;padding:48px;color:white;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
 .contact-card p{color:#dbeafe}
 .contact-form{display:grid;gap:11px}
-.contact-form input,.contact-form textarea{
- width:100%;border:1px solid #ffffff55;
- background:#ffffff15;color:white;padding:12px 14px;
- border-radius:10px;outline:none
-}
+.contact-form input,.contact-form textarea{width:100%;border:1px solid #ffffff55;background:#ffffff15;color:white;padding:12px 14px;border-radius:10px;outline:none}
 .contact-form input::placeholder,.contact-form textarea::placeholder{color:#dbeafe}
 .contact-form textarea{min-height:100px;resize:vertical}
-.contact-form button{
- border:0;border-radius:10px;padding:12px;
- background:white;color:#1d4ed8;font-weight:900
-}
+.contact-form button{border:0;border-radius:10px;padding:12px;background:white;color:#1d4ed8;font-weight:900}
 footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted)}
 .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 .footer-inner strong{color:var(--dark)}
@@ -258,11 +141,7 @@ body.en .contact-form{text-align:left}
 @media(max-width:650px){
  .nav{min-height:68px}
  .menu-btn{display:block}
- .navlinks{
-  display:none;position:absolute;top:68px;right:0;left:0;
-  background:white;border-bottom:1px solid var(--border);
-  padding:20px;flex-direction:column;gap:16px
- }
+ .navlinks{display:none;position:absolute;top:68px;right:0;left:0;background:white;border-bottom:1px solid var(--border);padding:20px;flex-direction:column;gap:16px}
  .navlinks.open{display:flex}
  .nav-actions .primary{display:none}
  .hero{padding:65px 0}
@@ -287,7 +166,6 @@ body.en .contact-form{text-align:left}
 <header class="topbar">
  <div class="container nav">
   <a class="logo" href="#home">ABDO <span>WEB STUDIO</span></a>
-
   <nav class="navlinks" id="navlinks">
    <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
    <a href="#about" data-ar="من أنا" data-en="About">من أنا</a>
@@ -295,7 +173,6 @@ body.en .contact-form{text-align:left}
    <a href="#services" data-ar="خدماتي" data-en="Services">خدماتي</a>
    <a href="#contact" data-ar="تواصل معي" data-en="Contact">تواصل معي</a>
   </nav>
-
   <div class="nav-actions">
    <button class="lang" id="langBtn">EN</button>
    <a class="primary" href="#contact" data-ar="ابدأ مشروعك" data-en="Start a Project">ابدأ مشروعك</a>
@@ -320,15 +197,13 @@ body.en .contact-form{text-align:left}
    </div>
    <div class="hero-note" data-ar="تصميم إبداعي • تطوير ويب • أفكار رقمية" data-en="Creative Design • Web Development • Digital Ideas">تصميم إبداعي • تطوير ويب • أفكار رقمية</div>
   </div>
-
   <div class="hero-visual reveal">
    <div class="visual-card">
     <div class="browser">
      <div class="browser-top"><i></i><i></i><i></i></div>
      <div class="browser-content">
       <div class="mock-title">ABDO WEB<br><span class="gradient">STUDIO.</span></div>
-      <div class="mock-line"></div>
-      <div class="mock-line short"></div>
+      <div class="mock-line"></div><div class="mock-line short"></div>
       <div class="mock-button"></div>
       <div class="mock-grid"><div></div><div></div><div></div></div>
      </div>
@@ -375,6 +250,7 @@ body.en .contact-form{text-align:left}
    <button class="filter" data-filter="restaurant" data-ar="مطاعم" data-en="Restaurants">مطاعم</button>
    <button class="filter" data-filter="business" data-ar="أعمال وشركات" data-en="Business">أعمال وشركات</button>
    <button class="filter" data-filter="tools" data-ar="أدوات ومشاريع" data-en="Tools & Projects">أدوات ومشاريع</button>
+   <button class="filter" data-filter="inspiration" data-ar="مواقع للإلهام" data-en="Inspiration">مواقع للإلهام</button>
   </div>
 
   <div class="search-wrap reveal">
@@ -382,6 +258,8 @@ body.en .contact-form{text-align:left}
   </div>
 
   <div class="projects" id="projectList">
+
+   <!-- TASTY RESTAURANT -->
    <article class="project reveal" data-category="restaurant" data-name="tasty restaurant مطعم">
     <div class="project-image">
      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900" alt="Restaurant website" loading="lazy">
@@ -391,12 +269,25 @@ body.en .contact-form{text-align:left}
      <span class="project-category" data-ar="مطاعم • Restaurant" data-en="Restaurant • Food">مطاعم • Restaurant</span>
      <h3>TASTY Restaurant</h3>
      <p data-ar="نموذج موقع مطعم بقائمة طعام وتصنيفات وسلة طلبات وإرسال الطلب عبر واتساب." data-en="A restaurant website demo featuring a menu, categories, shopping cart and WhatsApp ordering.">نموذج موقع مطعم بقائمة طعام وتصنيفات وسلة طلبات وإرسال الطلب عبر واتساب.</p>
-     <div class="project-actions">
-      <a href="restaurant.html" target="_blank" rel="noopener" data-ar="عرض المشروع ↗" data-en="View Project ↗">عرض المشروع ↗</a>
-     </div>
+     <div class="project-actions"><a href="restaurant.html" target="_blank" rel="noopener" data-ar="عرض المشروع ↗" data-en="View Project ↗">عرض المشروع ↗</a></div>
     </div>
    </article>
 
+   <!-- ABDO FOOD -->
+   <article class="project reveal" data-category="restaurant" data-name="abdo food مطعم اكل مشروبات">
+    <div class="project-image">
+     <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900" alt="ABDO FOOD restaurant" loading="lazy">
+     <span class="project-status" data-ar="مشروع تجريبي" data-en="Demo Project">مشروع تجريبي</span>
+    </div>
+    <div class="project-info">
+     <span class="project-category" data-ar="مطاعم • قائمة طعام" data-en="Restaurant • Food Menu">مطاعم • قائمة طعام</span>
+     <h3>ABDO FOOD</h3>
+     <p data-ar="موقع مطعم تجريبي يضم قائمة أكلات ومشروبات وحلويات، بحثاً وتصنيفات وسلة طلبات تفاعلية." data-en="A restaurant demo with food, drinks and desserts, search, categories and an interactive order cart.">موقع مطعم تجريبي يضم قائمة أكلات ومشروبات وحلويات، بحثاً وتصنيفات وسلة طلبات تفاعلية.</p>
+     <div class="project-actions"><a href="food.html" target="_blank" rel="noopener" data-ar="زيارة المطعم ↗" data-en="Visit Restaurant ↗">زيارة المطعم ↗</a></div>
+    </div>
+   </article>
+
+   <!-- ABDO WEB STUDIO -->
    <article class="project reveal" data-category="business" data-name="abdo web studio portfolio">
     <div class="project-image">
      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900" alt="Web design project" loading="lazy">
@@ -406,12 +297,25 @@ body.en .contact-form{text-align:left}
      <span class="project-category" data-ar="تصميم ويب • Portfolio" data-en="Web Design • Portfolio">تصميم ويب • Portfolio</span>
      <h3>ABDO WEB STUDIO</h3>
      <p data-ar="معرض أعمالي الشخصي لعرض المشاريع والخدمات ومشاركة رحلتي في تطوير الويب." data-en="My personal portfolio to showcase projects, services and my web development journey.">معرض أعمالي الشخصي لعرض المشاريع والخدمات ومشاركة رحلتي في تطوير الويب.</p>
-     <div class="project-actions">
-      <a href="#home" data-ar="أنت هنا الآن" data-en="Current Page">أنت هنا الآن</a>
-     </div>
+     <div class="project-actions"><a href="#home" data-ar="أنت هنا الآن" data-en="Current Page">أنت هنا الآن</a></div>
     </div>
    </article>
 
+   <!-- ABDO STORE -->
+   <article class="project reveal" data-category="business" data-name="abdo store متجر تسوق منتجات">
+    <div class="project-image">
+     <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900" alt="ABDO STORE" loading="lazy">
+     <span class="project-status" data-ar="مشروع تجريبي" data-en="Demo Project">مشروع تجريبي</span>
+    </div>
+    <div class="project-info">
+     <span class="project-category" data-ar="متجر إلكتروني • E-commerce" data-en="Online Store • E-commerce">متجر إلكتروني • E-commerce</span>
+     <h3>ABDO STORE</h3>
+     <p data-ar="متجر إلكتروني تجريبي لعرض المنتجات والبحث والتصنيفات وسلة مشتريات تفاعلية." data-en="An online store demo with product listings, search, categories and an interactive shopping cart.">متجر إلكتروني تجريبي لعرض المنتجات والبحث والتصنيفات وسلة مشتريات تفاعلية.</p>
+     <div class="project-actions"><a href="store.html" target="_blank" rel="noopener" data-ar="زيارة المتجر ↗" data-en="Visit Store ↗">زيارة المتجر ↗</a></div>
+    </div>
+   </article>
+
+   <!-- UPCOMING PROJECT -->
    <article class="project reveal" data-category="tools" data-name="future project upcoming">
     <div class="project-image">
      <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=900" alt="Creative digital project" loading="lazy">
@@ -421,11 +325,37 @@ body.en .contact-form{text-align:left}
      <span class="project-category" data-ar="مشروع جديد" data-en="New Project">مشروع جديد</span>
      <h3 data-ar="مشروع قادم" data-en="Upcoming Project">مشروع قادم</h3>
      <p data-ar="سيتم إضافة مشروعي القادم هنا مع صورة ورابط مباشر بعد الانتهاء منه." data-en="My next project will appear here with a preview image and a live link when ready.">سيتم إضافة مشروعي القادم هنا مع صورة ورابط مباشر بعد الانتهاء منه.</p>
-     <div class="project-actions">
-      <a href="#contact" data-ar="تابع جديدي" data-en="Stay Tuned">تابع جديدي</a>
-     </div>
+     <div class="project-actions"><a href="#contact" data-ar="تابع جديدي" data-en="Stay Tuned">تابع جديدي</a></div>
     </div>
    </article>
+
+   <!-- INSPIRATION: EXTERNAL WEBSITES -->
+   <article class="project reveal" data-category="inspiration" data-name="joes pizza external inspiration">
+    <div class="project-image">
+     <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=900" alt="Pizza website inspiration" loading="lazy">
+     <span class="project-status" data-ar="موقع خارجي" data-en="External Website">موقع خارجي</span>
+    </div>
+    <div class="project-info">
+     <span class="project-category" data-ar="إلهام • مطاعم" data-en="Inspiration • Restaurant">إلهام • مطاعم</span>
+     <h3>Joe's Pizza</h3>
+     <p data-ar="موقع مطعم حقيقي للاطلاع على طريقة عرض قوائم الطعام وتصميم مواقع المطاعم. ليس من تنفيذي." data-en="An external restaurant website for design inspiration. Not created by me.">موقع مطعم حقيقي للاطلاع على طريقة عرض قوائم الطعام وتصميم مواقع المطاعم. ليس من تنفيذي.</p>
+     <div class="project-actions"><a href="https://www.joespizzanyc.com/" target="_blank" rel="noopener noreferrer" data-ar="زيارة الموقع ↗" data-en="Visit Website ↗">زيارة الموقع ↗</a></div>
+    </div>
+   </article>
+
+   <article class="project reveal" data-category="inspiration" data-name="levain bakery external inspiration">
+    <div class="project-image">
+     <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=900" alt="Bakery website inspiration" loading="lazy">
+     <span class="project-status" data-ar="موقع خارجي" data-en="External Website">موقع خارجي</span>
+    </div>
+    <div class="project-info">
+     <span class="project-category" data-ar="إلهام • مخبوزات" data-en="Inspiration • Bakery">إلهام • مخبوزات</span>
+     <h3>Levain Bakery</h3>
+     <p data-ar="موقع مخبوزات للاطلاع على عرض المنتجات والصور وتجربة المستخدم. ليس من تنفيذي." data-en="An external bakery website for product presentation and UX inspiration. Not created by me.">موقع مخبوزات للاطلاع على عرض المنتجات والصور وتجربة المستخدم. ليس من تنفيذي.</p>
+     <div class="project-actions"><a href="https://levainbakery.com/" target="_blank" rel="noopener noreferrer" data-ar="زيارة الموقع ↗" data-en="Visit Website ↗">زيارة الموقع ↗</a></div>
+    </div>
+   </article>
+
   </div>
   <div class="empty" id="emptyMessage" data-ar="لا توجد مشاريع مطابقة لبحثك." data-en="No matching projects found.">لا توجد مشاريع مطابقة لبحثك.</div>
  </div>
@@ -507,7 +437,6 @@ body.en .contact-form{text-align:left}
 </footer>
 
 <script>
-// ضع رقم واتساب الخاص بك هنا بصيغة دولية بدون +
 const WHATSAPP_NUMBER = "201223862890";
 
 let currentLanguage = "ar";
@@ -530,9 +459,6 @@ function setLanguage(lang){
  document.querySelectorAll("[data-placeholder-ar]").forEach(el=>{
   el.placeholder = el.dataset["placeholder"+(lang === "ar" ? "Ar" : "En")];
  });
-
- document.getElementById("projectSearch").placeholder =
-  lang === "ar" ? "ابحث عن مشروع..." : "Search projects...";
 
  langBtn.textContent = lang === "ar" ? "EN" : "عربي";
  updateFilters();
@@ -573,7 +499,7 @@ function filterProjects(){
 
  document.querySelectorAll(".project").forEach(card=>{
   const category = card.dataset.category;
-  const name = card.dataset.name.toLowerCase();
+  const name = (card.dataset.name || "").toLowerCase();
   const title = card.querySelector("h3").textContent.toLowerCase();
   const description = card.querySelector("p").textContent.toLowerCase();
 
@@ -603,10 +529,10 @@ document.getElementById("contactForm").addEventListener("submit",function(e){
  const message = document.getElementById("clientMessage").value.trim();
 
  const text = currentLanguage === "ar"
-  ? `مرحباً عبدو، أريد الاستفسار عن مشروع جديد.%0Aالاسم: ${encodeURIComponent(name)}%0Aنوع الموقع: ${encodeURIComponent(type)}%0Aالتفاصيل: ${encodeURIComponent(message)}`
-  : `Hello Abdo, I want to discuss a new project.%0AName: ${encodeURIComponent(name)}%0AWebsite type: ${encodeURIComponent(type)}%0ADetails: ${encodeURIComponent(message)}`;
+  ? `مرحباً عبدو، أريد الاستفسار عن مشروع جديد.\nالاسم: ${name}\nنوع الموقع: ${type}\nالتفاصيل: ${message}`
+  : `Hello Abdo, I want to discuss a new project.\nName: ${name}\nWebsite type: ${type}\nDetails: ${message}`;
 
- window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`,"_blank");
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,"_blank");
 });
 
 const observer = new IntersectionObserver(entries=>{
