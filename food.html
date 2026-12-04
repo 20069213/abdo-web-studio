@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fffaf5">
+<title>ABDO FOOD | Restaurant</title>
+<style>
+:root {
+  --orange:#f97316;
+  --dark:#171717;
+  --muted:#737373;
+  --bg:#fffaf5;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Tahoma,sans-serif;background:var(--bg);color:var(--dark)}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+header{
+  position:sticky;top:0;z-index:20;background:#fff;
+  padding:16px 6%;display:flex;align-items:center;
+  justify-content:space-between;box-shadow:0 3px 18px #0000000c;
+}
+.logo{font-size:25px;font-weight:900;color:var(--orange)}
+.actions{display:flex;gap:9px}
+.btn{
+  background:var(--orange);color:white;border:0;
+  border-radius:10px;padding:12px 17px;font-weight:bold;
+}
+.btn.white{background:#fff0e5;color:var(--orange)}
+.hero{
+  min-height:390px;margin:22px auto;width:90%;
+  border-radius:25px;padding:55px 30px;display:flex;
+  align-items:center;color:white;
+  background:linear-gradient(90deg,#171717e8,#17171755),
+  url("https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1500") center/cover;
+}
+.hero-content{max-width:600px}
+.hero h1{font-size:clamp(34px,6vw,58px);margin-bottom:15px}
+.hero p{line-height:1.9;color:#f4f4f4}
+.hero .btn{margin-top:22px}
+.container{width:90%;max-width:1200px;margin:40px auto}
+.heading{font-size:27px;margin-bottom:20px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.category{
+  border:1px solid #eee;background:white;padding:11px 17px;
+  border-radius:25px;
+}
+.category.active{background:var(--orange);color:white;border-color:var(--orange)}
+.search{
+  width:100%;padding:14px;border:1px solid #eee;
+  border-radius:12px;outline:none;margin-bottom:17px;
+}
+.menu{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.food-card{
+  background:white;border-radius:18px;overflow:hidden;
+  border:1px solid #f0ece7;transition:.2s;
+}
+.food-card:hover{transform:translateY(-5px);box-shadow:0 12px 25px #00000010}
+.food-card img{width:100%;height:180px;object-fit:cover;background:#eee}
+.food-info{padding:16px}
+.food-info h3{margin-bottom:8px}
+.food-info p{font-size:14px;color:var(--muted);line-height:1.6;min-height:43px}
+.price{color:var(--orange);font-size:20px;font-weight:900;margin:12px 0}
+.add{
+  width:100%;border:0;background:var(--orange);color:white;
+  padding:12px;border-radius:10px;font-weight:bold;
+}
+.cart,.contact{
+  background:white;border-radius:18px;padding:22px;
+  border:1px solid #eee;margin-top:35px;
+}
+.cart-row{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;padding:14px 0;border-bottom:1px solid #eee;
+}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{
+  border:0;background:#fff0e5;color:var(--orange);
+  width:28px;height:28px;border-radius:7px;
+}
+.remove{border:0;background:none;color:#dc2626}
+.total{font-size:22px;font-weight:900;margin:20px 0}
+.field{
+  width:100%;padding:13px;border:1px solid #e5e5e5;
+  border-radius:10px;margin:8px 0;outline:none;
+}
+textarea.field{min-height:90px;resize:vertical}
+.contact .btn{width:100%;margin-top:10px}
+.note{color:var(--muted);font-size:13px;line-height:1.7;margin-top:12px}
+.empty{text-align:center;padding:30px;color:var(--muted);display:none}
+footer{text-align:center;background:#171717;color:white;padding:35px 15px;margin-top:50px}
+footer p{color:#aaa;margin-top:10px}
+@media(max-width:600px){
+  header{padding:13px 4%}
+  .logo{font-size:20px}
+  .hero{padding:40px 20px;min-height:330px}
+  .cart-row{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🍔 ABDO FOOD</div>
+  <div class="actions">
+    <button class="btn white" onclick="toggleLanguage()" id="langBtn">English</button>
+    <button class="btn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">
+      🛒 <span data-ar="السلة" data-en="Cart">السلة</span>
+      (<span id="cartCount">0</span>)
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1 data-ar="طعم يخلّي يومك أحلى 🍕" data-en="Make Your Day Delicious 🍕">طعم يخلّي يومك أحلى 🍕</h1>
+    <p data-ar="اكتشف أشهى الأكلات والمشروبات في مكان واحد. اختار طلبك واستمتع بتجربة سهلة ومميزة."
+       data-en="Discover delicious food and drinks in one place. Choose your favorites and enjoy a great experience.">
+      اكتشف أشهى الأكلات والمشروبات في مكان واحد. اختار طلبك واستمتع بتجربة سهلة ومميزة.
+    </p>
+    <button class="btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})"
+      data-ar="شاهد المنيو" data-en="Explore Menu">شاهد المنيو</button>
+  </div>
+</section>
+
+<main class="container" id="menu">
+  <h2 class="heading" data-ar="🍽️ قائمة الطعام" data-en="🍽️ Our Menu">🍽️ قائمة الطعام</h2>
+
+  <input class="search" id="search"
+    placeholder="ابحث عن أكلة أو مشروب..." oninput="renderMenu()">
+
+  <div class="categories">
+    <button class="category active" onclick="setCategory('all',this)" data-ar="الكل" data-en="All">الكل</button>
+    <button class="category" onclick="setCategory('pizza',this)" data-ar="بيتزا" data-en="Pizza">بيتزا</button>
+    <button class="category" onclick="setCategory('burger',this)" data-ar="برجر" data-en="Burgers">برجر</button>
+    <button class="category" onclick="setCategory('chicken',this)" data-ar="فراخ" data-en="Chicken">فراخ</button>
+    <button class="category" onclick="setCategory('sandwich',this)" data-ar="ساندوتشات" data-en="Sandwiches">ساندوتشات</button>
+    <button class="category" onclick="setCategory('drinks',this)" data-ar="مشروبات" data-en="Drinks">مشروبات</button>
+    <button class="category" onclick="setCategory('dessert',this)" data-ar="حلويات" data-en="Desserts">حلويات</button>
+  </div>
+
+  <div class="menu" id="menuItems"></div>
+  <div class="empty" id="empty" data-ar="مفيش نتائج للبحث ده." data-en="No results found.">مفيش نتائج للبحث ده.</div>
+
+  <section class="cart" id="cart">
+    <h2 data-ar="🛒 طلباتك" data-en="🛒 Your Order">🛒 طلباتك</h2>
+    <div id="cartItems"></div>
+    <div class="total">
+      <span data-ar="الإجمالي:" data-en="Total:">الإجمالي:</span>
+      <span id="total">0</span> EGP
+    </div>
+    <button class="btn white" onclick="clearCart()" data-ar="إفراغ السلة" data-en="Clear Cart">إفراغ السلة</button>
+    <p class="note" data-ar="الأسعار والمنتجات هنا تجريبية لأغراض العرض."
+       data-en="Products and prices are examples for demonstration.">
+       الأسعار والمنتجات هنا تجريبية لأغراض العرض.
+    </p>
+  </section>
+
+  <section class="contact">
+    <h2 data-ar="📦 بيانات الطلب" data-en="📦 Order Details">📦 بيانات الطلب</h2>
+    <input class="field" id="customerName" placeholder="اسمك"
+      data-placeholder-ar="اسمك" data-placeholder-en="Your name">
+    <input class="field" id="customerPhone" type="tel" placeholder="رقم هاتفك"
+      data-placeholder-ar="رقم هاتفك" data-placeholder-en="Your phone number">
+    <textarea class="field" id="customerAddress" placeholder="العنوان أو تفاصيل التوصيل"
+      data-placeholder-ar="العنوان أو تفاصيل التوصيل"
+      data-placeholder-en="Address or delivery details"></textarea>
+    <button class="btn" onclick="sendOrder()"
+      data-ar="إرسال الطلب عبر واتساب" data-en="Send Order on WhatsApp">
+      إرسال الطلب عبر واتساب
+    </button>
+    <p class="note" data-ar="لتفعيل استقبال الطلبات، غيّر رقم واتساب في الكود إلى رقمك بصيغة دولية."
+       data-en="To receive orders, change the WhatsApp number in the code to your international number.">
+       لتفعيل استقبال الطلبات، غيّر رقم واتساب في الكود إلى رقمك بصيغة دولية.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <h2>🍔 ABDO FOOD</h2>
+  <p data-ar="شكراً لزيارتك ❤️" data-en="Thank you for visiting ❤️">شكراً لزيارتك ❤️</p>
+  <p>© 2026 ABDO WEB STUDIO</p>
+</footer>
+
+<script>
+// اكتب رقم واتساب المطعم بصيغة دولية بدون + أو مسافات
+const WHATSAPP_NUMBER = "201XXXXXXXXX";
+
+const foods = [
+ {id:1,n:"بيتزا مارجريتا",en:"Margherita Pizza",c:"pizza",p:180,img:"https://images.unsplash.com/photo-1579751626657-72bc17010498?w=600",d:"بيتزا بالجبنة والطماطم.",de:"Cheese and tomato pizza."},
+ {id:2,n:"بيتزا خضار",en:"Vegetable Pizza",c:"pizza",p:200,img:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600",d:"بيتزا بالخضار الطازج.",de:"Fresh vegetable pizza."},
+ {id:3,n:"برجر كلاسيك",en:"Classic Burger",c:"burger",p:150,img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600",d:"برجر لحم بخبز طازج.",de:"Beef burger in fresh bread."},
+ {id:4,n:"تشيز برجر",en:"Cheeseburger",c:"burger",p:175,img:"https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=600",d:"برجر بالجبنة والصوص.",de:"Burger with cheese and sauce."},
+ {id:5,n:"وجبة فراخ",en:"Chicken Meal",c:"chicken",p:220,img:"https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=600",d:"وجبة دجاج مقرمش.",de:"Crispy chicken meal."},
+ {id:6,n:"فراخ مشوية",en:"Grilled Chicken",c:"chicken",p:240,img:"https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=600",d:"دجاج مشوي بتتبيلة مميزة.",de:"Grilled chicken with special seasoning."},
+ {id:7,n:"ساندوتش شاورما",en:"Shawarma Sandwich",c:"sandwich",p:110,img:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=600",d:"ساندوتش شاورما لذيذ.",de:"Delicious shawarma sandwich."},
+ {id:8,n:"ساندوتش فراخ",en:"Chicken Sandwich",c:"sandwich",p:125,img:"https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=600",d:"ساندوتش دجاج طازج.",de:"Fresh chicken sandwich."},
+ {id:9,n:"عصير برتقال",en:"Orange Juice",c:"drinks",p:45,img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600",d:"عصير برتقال منعش.",de:"Refreshing orange juice."},
+ {id:10,n:"مشروب بارد",en:"Cold Drink",c:"drinks",p:35,img:"https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600",d:"مشروب بارد ومنعش.",de:"Cold refreshing drink."},
+ {id:11,n:"كيكة شوكولاتة",en:"Chocolate Cake",c:"dessert",p:85,img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600",d:"كيكة بالشوكولاتة.",de:"Chocolate cake."},
+ {id:12,n:"آيس كريم",en:"Ice Cream",c:"dessert",p:60,img:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600",d:"آيس كريم بطعم لذيذ.",de:"Delicious ice cream."}
+];
+
+let cart = [];
+let currentCategory = "all";
+let lang = "ar";
+
+function renderMenu(){
+ const search = document.getElementById("search").value.toLowerCase().trim();
+
+ const items = foods.filter(f =>
+  (currentCategory === "all" || f.c === currentCategory) &&
+  (f.n.toLowerCase().includes(search) || f.en.toLowerCase().includes(search))
+ );
+
+ document.getElementById("menuItems").innerHTML = items.map(f => `
+  <article class="food-card">
+   <img src="${f.img}" alt="${f.en}" loading="lazy">
+   <div class="food-info">
+    <h3>${lang === "ar" ? f.n : f.en}</h3>
+    <p>${lang === "ar" ? f.d : f.de}</p>
+    <div class="price">${f.p} EGP</div>
+    <button class="add" onclick="addToCart(${f.id})">
+     ${lang === "ar" ? "أضف إلى الطلب 🛒" : "Add to Order 🛒"}
+    </button>
+   </div>
+  </article>
+ `).join("");
+
+ document.getElementById("empty").style.display = items.length ? "none" : "block";
+}
+
+function setCategory(value,button){
+ currentCategory = value;
+ document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderMenu();
+}
+
+function addToCart(id){
+ const item = cart.find(x=>x.id === id);
+ if(item) item.qty++;
+ else cart.push({id,qty:1});
+ renderCart();
+}
+
+function changeQty(id,amount){
+ const item = cart.find(x=>x.id === id);
+ if(!item)return;
+ item.qty += amount;
+ if(item.qty <= 0) cart = cart.filter(x=>x.id !== id);
+ renderCart();
+}
+
+function removeItem(id){
+ cart = cart.filter(x=>x.id !== id);
+ renderCart();
+}
+
+function clearCart(){
+ cart = [];
+ renderCart();
+}
+
+function renderCart(){
+ let total = 0;
+ let count = 0;
+
+ document.getElementById("cartItems").innerHTML = cart.length ? cart.map(item=>{
+  const f = foods.find(x=>x.id === item.id);
+  total += f.p * item.qty;
+  count += item.qty;
+
+  return `
+   <div class="cart-row">
+    <div>
+     <strong>${lang === "ar" ? f.n : f.en}</strong><br>
+     <small>${f.p} EGP</small>
+    </div>
+    <div class="qty">
+     <button onclick="changeQty(${f.id},1)">+</button>
+     <span>${item.qty}</span>
+     <button onclick="changeQty(${f.id},-1)">−</button>
+     <button class="remove" onclick="removeItem(${f.id})">${lang === "ar" ? "حذف" : "Remove"}</button>
+    </div>
+   </div>
+  `;
+ }).join("") : `<p class="note">${lang === "ar" ? "السلة فارغة، اختار أكلك الأول." : "Your cart is empty."}</p>`;
+
+ document.getElementById("total").textContent = total.toLocaleString();
+ document.getElementById("cartCount").textContent = count;
+}
+
+function toggleLanguage(){
+ lang = lang === "ar" ? "en" : "ar";
+ document.documentElement.lang = lang;
+ document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+ document.querySelectorAll("[data-ar][data-en]").forEach(el=>{
+  el.textContent = el.dataset[lang];
+ });
+
+ document.querySelectorAll("[data-placeholder-ar]").forEach(el=>{
+  el.placeholder = el.dataset[lang === "ar" ? "placeholderAr" : "placeholderEn"];
+ });
+
+ document.getElementById("langBtn").textContent = lang === "ar" ? "English" : "العربية";
+ document.getElementById("search").placeholder = lang === "ar" ? "ابحث عن أكلة أو مشروب..." : "Search food or drinks...";
+
+ renderMenu();
+ renderCart();
+}
+
+function sendOrder(){
+ if(cart.length === 0){
+  alert(lang === "ar" ? "أضف منتجات للسلة أولاً." : "Please add items first.");
+  return;
+ }
+
+ const name = document.getElementById("customerName").value.trim();
+ const phone = document.getElementById("customerPhone").value.trim();
+ const address = document.getElementById("customerAddress").value.trim();
+
+ if(!name || !phone || !address){
+  alert(lang === "ar" ? "اكتب الاسم ورقم الهاتف والعنوان." : "Please enter your name, phone and address.");
+  return;
+ }
+
+ if(!/^201\d{9}$/.test(WHATSAPP_NUMBER)){
+  alert(lang === "ar" ? "رقم واتساب المطعم غير مضبوط في الكود." : "Restaurant WhatsApp number is not configured.");
+  return;
+ }
+
+ const lines = cart.map(item=>{
+  const f = foods.find(x=>x.id === item.id);
+  return `${lang === "ar" ? f.n : f.en} x ${item.qty} = ${f.p * item.qty} EGP`;
+ });
+
+ const total = cart.reduce((sum,item)=>{
+  const f = foods.find(x=>x.id === item.id);
+  return sum + f.p * item.qty;
+ },0);
+
+ const message = [
+  "طلب جديد من ABDO FOOD",
+  "الاسم: " + name,
+  "الهاتف: " + phone,
+  "العنوان: " + address,
+  "الطلبات:",
+  ...lines,
+  "الإجمالي: " + total + " EGP"
+ ].join("\n");
+
+ const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+ window.open(url,"_blank");
+}
+
+renderMenu();
+renderCart();
+</script>
+</body>
+</html>
