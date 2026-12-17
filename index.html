@@ -285,12 +285,17 @@ html{scroll-behavior:auto}
 .page-options span{min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center;padding:7px;border:1px solid #e4e7ef;border-radius:10px;background:#fff;color:#475467;font-size:11px;font-weight:800;transition:.2s}
 .page-options input:checked+span{background:#eef2ff;border-color:#818cf8;color:#4338ca}
 .page-options label:focus-within span{outline:3px solid #6366f12e}
+.form-estimate{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 14px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe;font-size:12px;color:#3730a3}
+.form-actions{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:stretch}
+.copy-summary-btn{padding:14px 16px;border:1px solid #c7d2fe;border-radius:12px;background:#eef2ff;color:#4338ca;font-weight:900;font-size:12px;transition:.2s}
+.copy-summary-btn:hover{background:#e0e7ff}
+.form-status{font-size:12px;color:#16a34a;min-height:18px}
 .submit-project{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:14px 18px;border:0;border-radius:12px;color:#fff;font-weight:900;transition:.2s}
 .submit-project:hover{transform:translateY(-2px);box-shadow:0 16px 30px #4f46e540}.submit-project b{font-size:18px}
 .form-footnote{font-size:10px;color:#98a2b3;text-align:center}
 body.en .contact-form,body.en .contact-aside{text-align:left}
 @media(max-width:900px){.contact-layout{grid-template-columns:1fr}.contact-aside{min-height:300px}}
-@media(max-width:650px){.hero{padding:72px 0 62px}.contact-aside{padding:27px}.contact-form{padding:21px 16px}.form-grid{grid-template-columns:1fr}.page-options{grid-template-columns:repeat(2,minmax(0,1fr))}.project-image{height:215px}}
+@media(max-width:650px){.hero{padding:72px 0 62px}.contact-aside{padding:27px}.contact-form{padding:21px 16px}.form-grid{grid-template-columns:1fr}.page-options{grid-template-columns:repeat(2,minmax(0,1fr))}.form-actions{grid-template-columns:1fr}.project-image{height:215px}}
 
 
 /* Conversion-focused homepage improvements */
@@ -299,7 +304,7 @@ body.en .contact-form,body.en .contact-aside{text-align:left}
 .proof-grid>div{display:grid;grid-template-columns:42px 1fr;column-gap:12px;align-items:center;padding:8px 15px;border-inline-end:1px solid #ffffff20}
 .proof-grid>div:last-child{border:0}
 .proof-grid span{grid-row:span 2;width:38px;height:38px;display:grid;place-items:center;border:1px solid #818cf855;border-radius:12px;color:#a5b4fc;font-size:12px;font-weight:900}
-.proof-grid b{font-size:14px}.proof-grid small{color:#aab4c5;font-size:11px}
+.proof-grid b{font-size:14px}.proof-grid small{color:#aab6c4;font-size:11px}
 .faq-section{background:#f7f8fc}
 .faq-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:55px;align-items:start}
 .faq-intro h2{font-size:clamp(28px,4vw,40px);line-height:1.35;margin:10px 0}
@@ -383,6 +388,11 @@ body{background:radial-gradient(ellipse at 80% 0%,rgba(255,122,26,.075),transpar
 .page-options span{background:#101720;color:#c4ced8;border-color:#344454}
 .page-options input:checked+span{background:#3a2416;border-color:#ff9a45;color:#ffc078}
 .page-options label:focus-within span{outline:3px solid rgba(255,122,26,.25)}
+.form-estimate{background:#2b1b12;border-color:#633719;color:#ffd2ad}
+.form-estimate strong{color:#ff9a45}
+.copy-summary-btn{background:#202b36;color:#ffad70;border-color:#344454}
+.copy-summary-btn:hover{background:#2b1b12;border-color:#ff8a35;color:#fff}
+.form-status{color:#4ade80}
 .proof-strip{background:#151f2a;border-color:#344454}
 .proof-grid span{border-color:#ff7a1a66;color:#ffad70}
 .proof-grid small{color:#aab6c4}
@@ -484,6 +494,11 @@ section.soft,.soft,.faq-section{background-color:#101720;color:#f4f6f8}
 }
 .page-options span{background:#101720!important;color:#c4ced8!important;border-color:#344454!important}
 .page-options input:checked+span{background:#3a2416!important;border-color:#ff9a45!important;color:#ffc078!important}
+.form-estimate{background:#2b1b12!important;border-color:#633719!important;color:#ffd2ad!important}
+.form-estimate strong{color:#ff9a45!important}
+.copy-summary-btn{background:#202b36!important;color:#ffad70!important;border-color:#344454!important}
+.copy-summary-btn:hover{background:#2b1b12!important;border-color:#ff8a35!important;color:#fff!important}
+.form-status{color:#4ade80!important}
 .submit-project{background:linear-gradient(110deg,#ff7a1a,#e85b0c)!important;color:#fff!important}
 footer,.footer{background:#080c11!important;color:#aab6c4!important;border-color:#263443!important}
 .footer-inner strong{color:#f4f6f8!important}
@@ -783,16 +798,16 @@ footer,.footer{background:#080c11!important;color:#aab6c4!important;border-color
      <label class="field"><span data-ar="البريد الإلكتروني *" data-en="Email address *">البريد الإلكتروني *</span><input id="clientEmail" type="email" required maxlength="120" autocomplete="email" placeholder="name@example.com"></label>
      <label class="field"><span data-ar="نوع الموقع *" data-en="Website type *">نوع الموقع *</span>
       <select id="clientType" required>
-       <option value="" data-ar="اختر نوع الموقع" data-en="Choose a website type">اختر نوع الموقع</option>
-       <option value="custom-website" data-ar="تصميم وتطوير موقع إلكتروني" data-en="Website design and development">تصميم وتطوير موقع إلكتروني</option>
-       <option value="business" data-ar="موقع شركة أو نشاط تجاري" data-en="Business website">موقع شركة أو نشاط تجاري</option>
-       <option value="online-store" data-ar="متجر إلكتروني" data-en="Online store">متجر إلكتروني</option>
-       <option value="restaurant" data-ar="موقع مطعم أو كافيه" data-en="Restaurant or cafe website">موقع مطعم أو كافيه</option>
-       <option value="personal" data-ar="موقع شخصي أو معرض أعمال" data-en="Personal portfolio">موقع شخصي أو معرض أعمال</option>
-       <option value="landing" data-ar="صفحة هبوط إعلانية" data-en="Landing page">صفحة هبوط إعلانية</option>
-       <option value="interactive" data-ar="وظائف تفاعلية أو تطوير خاص" data-en="Interactive features or custom development">وظائف تفاعلية أو تطوير خاص</option>
-       <option value="ai" data-ar="مشروع ذكاء اصطناعي" data-en="AI project">مشروع ذكاء اصطناعي</option>
-       <option value="other" data-ar="نوع آخر" data-en="Other">نوع آخر</option>
+       <option value="" data-days="0" data-ar="اختر نوع الموقع" data-en="Choose a website type">اختر نوع الموقع</option>
+       <option value="custom-website" data-days="6" data-ar="تصميم وتطوير موقع إلكتروني" data-en="Website design and development">تصميم وتطوير موقع إلكتروني</option>
+       <option value="business" data-days="7" data-ar="موقع شركة أو نشاط تجاري" data-en="Business website">موقع شركة أو نشاط تجاري</option>
+       <option value="online-store" data-days="12" data-ar="متجر إلكتروني" data-en="Online store">متجر إلكتروني</option>
+       <option value="restaurant" data-days="7" data-ar="موقع مطعم أو كافيه" data-en="Restaurant or cafe website">موقع مطعم أو كافيه</option>
+       <option value="personal" data-days="5" data-ar="موقع شخصي أو معرض أعمال" data-en="Personal portfolio">موقع شخصي أو معرض أعمال</option>
+       <option value="landing" data-days="3" data-ar="صفحة هبوط إعلانية" data-en="Landing page">صفحة هبوط إعلانية</option>
+       <option value="interactive" data-days="9" data-ar="وظائف تفاعلية أو تطوير خاص" data-en="Interactive features or custom development">وظائف تفاعلية أو تطوير خاص</option>
+       <option value="ai" data-days="12" data-ar="مشروع ذكاء اصطناعي" data-en="AI project">مشروع ذكاء اصطناعي</option>
+       <option value="other" data-days="7" data-ar="نوع آخر" data-en="Other">نوع آخر</option>
       </select>
      </label>
      <label class="field"><span data-ar="الدولة *" data-en="Country *">الدولة *</span><input id="clientCountry" required maxlength="80" autocomplete="country-name" placeholder="الدولة التي تعمل منها" data-placeholder-ar="الدولة التي تعمل منها" data-placeholder-en="Your country"></label>
@@ -812,7 +827,15 @@ footer,.footer{background:#080c11!important;color:#aab6c4!important;border-color
      </div>
     </fieldset>
     <label class="field"><span data-ar="تفاصيل إضافية عن المشروع" data-en="Additional project details">تفاصيل إضافية عن المشروع</span><textarea id="clientMessage" maxlength="1200" placeholder="ما هدف الموقع؟ وهل تحتاج إلى حجز أو طلبات أو لوحة تحكم؟" data-placeholder-ar="ما هدف الموقع؟ وهل تحتاج إلى حجز أو طلبات أو لوحة تحكم؟" data-placeholder-en="What is the website's goal? Do you need bookings, orders or a dashboard?"></textarea></label>
-    <button type="submit" class="submit-project"><span data-ar="إرسال تفاصيل المشروع عبر واتساب" data-en="Continue to WhatsApp">إرسال تفاصيل المشروع عبر واتساب</span><b>↗</b></button>
+    <div class="form-estimate" id="formEstimate">
+     <span><span data-ar="الصفحات المختارة:" data-en="Selected pages:">الصفحات المختارة:</span> <strong id="estPagesCount">0</strong></span>
+     <span><span data-ar="المدة المبدئية:" data-en="Estimated timeline:">المدة المبدئية:</span> <strong id="estTimelineText" data-ar="يُحدد بعد اختيار النوع" data-en="Set after choosing type">يُحدد بعد اختيار النوع</strong></span>
+    </div>
+    <div class="form-actions">
+     <button type="submit" class="submit-project"><span data-ar="إرسال تفاصيل المشروع عبر واتساب" data-en="Continue to WhatsApp">إرسال تفاصيل المشروع عبر واتساب</span><b>↗</b></button>
+     <button type="button" class="copy-summary-btn" id="copySummaryBtn" data-ar="نسخ الملخص" data-en="Copy Summary">نسخ الملخص</button>
+    </div>
+    <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
     <p class="form-footnote" data-ar="سيفتح واتساب برسالة يمكنك مراجعتها قبل إرسالها." data-en="WhatsApp opens with a message for you to review before sending.">سيفتح واتساب برسالة يمكنك مراجعتها قبل إرسالها.</p>
    </form>
   </div>
@@ -856,6 +879,7 @@ function setLanguage(lang){
  langBtn.textContent=lang==="ar"?"EN":"عربي";
  updateFilters();
  filterProjects();
+ updateFormEstimate();
  if(detailsModal.classList.contains("open")&&activeProjectId)renderProjectDetails(activeProjectId);
 }
 langBtn.addEventListener("click",()=>setLanguage(currentLanguage==="ar"?"en":"ar"));
@@ -909,24 +933,77 @@ document.querySelectorAll("[data-service-select]").forEach(link=>{
   const serviceName=serviceTitle?serviceTitle.textContent.trim():"";
   if(detailsField && serviceName){
    const line=currentLanguage==="ar"?`الخدمة المطلوبة: ${serviceName}`:`Requested service: ${serviceName}`;
-   if(!detailsField.value.includes(serviceName))detailsField.value=detailsField.value.trim()?detailsField.value.trim()+"\\n"+line:line;
+   if(!detailsField.value.includes(serviceName))detailsField.value=detailsField.value.trim()?detailsField.value.trim()+"\n"+line:line;
   }
+  updateFormEstimate();
  });
 });
-/* Project request form -> WhatsApp */
-document.getElementById("contactForm").addEventListener("submit",function(e){
+/* Project request form estimate & WhatsApp */
+const contactForm=document.getElementById("contactForm");
+const clientTypeSelect=document.getElementById("clientType");
+const estPagesCountEl=document.getElementById("estPagesCount");
+const estTimelineTextEl=document.getElementById("estTimelineText");
+const copySummaryBtn=document.getElementById("copySummaryBtn");
+const formStatusEl=document.getElementById("formStatus");
+
+function getSelectedPages(){
+ return [...document.querySelectorAll('input[name="pages"]:checked')].map(x=>x.nextElementSibling.textContent.trim());
+}
+
+function getEstimateSummaryText(){
+ const pagesCount=getSelectedPages().length;
+ const baseDays=parseInt(clientTypeSelect.selectedOptions[0]?.dataset.days||"0",10);
+ if(!baseDays){
+  return currentLanguage==="ar"?"يُحدد بعد اختيار النوع":"Set after choosing type";
+ }
+ const extraPageDays=Math.max(0,pagesCount-2);
+ const total=baseDays+extraPageDays;
+ return currentLanguage==="ar"
+  ?`حوالي ${total} - ${total+3} أيام عمل`
+  :`Approx. ${total} - ${total+3} business days`;
+}
+
+function updateFormEstimate(){
+ if(!estPagesCountEl||!estTimelineTextEl)return;
+ estPagesCountEl.textContent=String(getSelectedPages().length);
+ estTimelineTextEl.textContent=getEstimateSummaryText();
+}
+
+function buildProjectRequestMessage(){
+ const name=document.getElementById("clientName").value.trim()||"---";
+ const email=document.getElementById("clientEmail").value.trim()||"---";
+ const type=clientTypeSelect.selectedOptions[0]?.textContent.trim()||"---";
+ const country=document.getElementById("clientCountry").value.trim()||"---";
+ const pages=getSelectedPages();
+ const details=document.getElementById("clientMessage").value.trim();
+ const estimate=getEstimateSummaryText();
+ return currentLanguage==="ar"
+  ?`مرحباً ABDO WEB STUDIO، أريد مناقشة مشروع موقع جديد.\n\nالاسم: ${name}\nالبريد الإلكتروني: ${email}\nنوع الموقع: ${type}\nالدولة: ${country}\nالصفحات المطلوبة: ${pages.length?pages.join("، "):"لم أحدد بعد"}\nالمدة المبدئية التقديرية: ${estimate}\nتفاصيل إضافية: ${details||"أرغب في مناقشة التفاصيل."}\n\nيرجى التواصل معي لمناقشة الخطوات التالية.`
+  :`Hello ABDO WEB STUDIO, I would like to discuss a new website project.\n\nName: ${name}\nEmail: ${email}\nWebsite type: ${type}\nCountry: ${country}\nRequired pages: ${pages.length?pages.join(", "):"Not selected yet"}\nEstimated timeline: ${estimate}\nAdditional details: ${details||"I would like to discuss the details."}\n\nPlease contact me to discuss the next steps.`;
+}
+
+clientTypeSelect.addEventListener("change",updateFormEstimate);
+document.querySelectorAll('input[name="pages"]').forEach(chk=>{
+ chk.addEventListener("change",updateFormEstimate);
+});
+updateFormEstimate();
+
+copySummaryBtn.addEventListener("click",async()=>{
+ const message=buildProjectRequestMessage();
+ try{
+  await navigator.clipboard.writeText(message);
+  formStatusEl.textContent=currentLanguage==="ar"?"تم نسخ ملخص المشروع إلى الحافظة.":"Project summary copied to clipboard.";
+ }catch{
+  formStatusEl.textContent=currentLanguage==="ar"?"تعذر النسخ تلقائياً، يمكنك الإرسال عبر واتساب مباشرة.":"Could not copy automatically; use WhatsApp button instead.";
+ }
+});
+
+contactForm.addEventListener("submit",function(e){
  e.preventDefault();
  if(!/^\d{10,15}$/.test(WHATSAPP_NUMBER)){alert("WhatsApp number is invalid.");return;}
- const name=document.getElementById("clientName").value.trim();
- const email=document.getElementById("clientEmail").value.trim();
- const type=document.getElementById("clientType").selectedOptions[0].textContent.trim();
- const country=document.getElementById("clientCountry").value.trim();
- const pages=[...document.querySelectorAll('input[name="pages"]:checked')].map(x=>x.nextElementSibling.textContent.trim());
- const details=document.getElementById("clientMessage").value.trim();
- const text=currentLanguage==="ar"
-  ?`مرحباً ABDO WEB STUDIO، أريد مناقشة مشروع موقع جديد.\n\nالاسم: ${name}\nالبريد الإلكتروني: ${email}\nنوع الموقع: ${type}\nالدولة: ${country}\nالصفحات المطلوبة: ${pages.length?pages.join("، "):"لم أحدد بعد"}\nتفاصيل إضافية: ${details||"أرغب في مناقشة التفاصيل."}\n\nيرجى التواصل معي لمناقشة الخطوات التالية.`
-  :`Hello ABDO WEB STUDIO, I would like to discuss a new website project.\n\nName: ${name}\nEmail: ${email}\nWebsite type: ${type}\nCountry: ${country}\nRequired pages: ${pages.length?pages.join(", "):"Not selected yet"}\nAdditional details: ${details||"I would like to discuss the details."}\n\nPlease contact me to discuss the next steps.`;
+ const text=buildProjectRequestMessage();
  const url=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+ formStatusEl.textContent=currentLanguage==="ar"?"تم تجهيز رسالة المشروع لواتساب.":"Project message prepared for WhatsApp.";
  const opened=window.open(url,"_blank","noopener,noreferrer");
  if(!opened)window.location.href=url;
 });
